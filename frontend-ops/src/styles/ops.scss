@@ -1,0 +1,20 @@
+:root {
+  --o-bg: #0b0f14;
+  --o-surface: #1a2332;
+  --o-border: #2d3a4f;
+  --o-text: #e5e7eb;
+  --o-muted: #9ca3af;
+  --o-primary: #3b82f6;
+}
+html, body, #app { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--o-bg);
+  color: var(--o-text);
+}
+.ops-card {
+  background: var(--o-surface);
+  border: 1px solid var(--o-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
