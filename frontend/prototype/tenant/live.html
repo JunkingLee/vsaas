@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>实时监控 · 客户操作台原型</title>
+<link rel="stylesheet" href="tenant.css" />
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="brand-logo">VS</div><div><strong>监控中心</strong><span>客户操作台原型</span></div></div>
+  <nav class="nav">
+    <a href="index.html">首页</a><a href="devices.html">我的设备</a>
+    <a class="active" href="live.html">实时监控</a>
+    <a href="playback.html">录像回放</a><a href="alarms.html">告警</a>
+    <a href="billing.html">我的账单</a><a href="account.html">账号</a>
+  </nav>
+  <div class="links"><a href="../index.html">原型总览</a></div>
+</aside>
+<div class="main">
+  <header class="topbar"><b>实时监控</b><div class="top-right"><span>租户：演示园区</span></div></header>
+  <div class="content">
+    <div class="page-hd"><div><h1>实时监控</h1><p>选择通道开始预览（优先 HLS）</p></div></div>
+    <div class="two">
+      <div>
+        <div class="player"><div class="player-grid"></div>
+          <div class="player-label"><strong>通道 1001 · 园区东门</strong>播放器区域</div>
+        </div>
+        <div class="toolbar" style="margin-top:12px">
+          <span class="badge badge-on">直播中</span>
+          <span style="color:var(--muted);font-size:12px">streamKey: 1_1001</span>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;margin-bottom:8px;color:var(--muted)">通道 ID</div>
+        <input class="input" value="1001" style="width:100%;margin-bottom:12px" />
+        <button class="btn btn-primary" style="width:100%;margin-bottom:16px">开始预览</button>
+        <div class="chips">
+          <div class="chip active">1001 东门</div>
+          <div class="chip">1002 停车场</div>
+          <div class="chip">1003 仓库</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
