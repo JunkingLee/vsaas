@@ -3,54 +3,87 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>首页 · 客户操作台原型</title>
+<title>工作台 · 客户操作台 v2</title>
 <link rel="stylesheet" href="tenant.css" />
 </head>
 <body>
-<aside class="sidebar">
-  <div class="brand">
-    <div class="brand-logo">VS</div>
-    <div><strong>监控中心</strong><span>客户操作台原型</span></div>
-  </div>
-  <nav class="nav">
-    <a class="active" href="index.html">首页</a>
-    <a href="devices.html">我的设备</a>
-    <a href="live.html">实时监控</a>
-    <a href="playback.html">录像回放</a>
-    <a href="alarms.html">告警</a>
-    <a href="billing.html">我的账单</a>
-    <a href="account.html">账号</a>
-  </nav>
-  <div class="links">
-    <a href="../index.html">原型总览</a>
-    <a href="login.html">登录页</a>
-  </div>
-</aside>
-<div class="main">
+<div class="app">
   <header class="topbar">
-    <b>首页</b>
+    <div class="brand"><i>VS</i> 监控中心</div>
+    <nav class="top-nav">
+      <a class="active" href="index.html">工作台</a>
+      <a href="live.html">实时预览</a>
+      <a href="playback.html">录像回放</a>
+      <a href="alarms.html">告警中心</a>
+      <a href="devices.html">设备管理</a>
+      <a href="billing.html">账单</a>
+    </nav>
     <div class="top-right">
-      <span>租户：演示园区</span>
+      <span class="pill">租户：演示园区</span>
       <span>admin</span>
+      <a href="login.html" style="color:#93c5fd">退出</a>
     </div>
   </header>
-  <div class="content">
-    <div class="page-hd">
-      <div><h1>首页</h1><p>欢迎回来。从这里快速进入监控业务。</p></div>
+  <div class="workspace">
+    <div class="tree-panel">
+      <div class="tree-hd"><input placeholder="搜索区域 / 设备 / 通道" /></div>
+      <div class="tree-body">
+        <div class="tree-row"><span class="arrow">▼</span><span class="icon">🏢</span><span class="name">演示园区</span></div>
+        <div class="tree-children">
+          <div class="tree-row"><span class="arrow">▼</span><span class="icon">📁</span><span class="name">东区</span></div>
+          <div class="tree-children">
+            <div class="tree-row active"><span class="arrow"></span><span class="icon">📷</span><span class="name">东门枪机</span><span class="dot on"></span></div>
+            <div class="tree-row"><span class="arrow"></span><span class="icon">📷</span><span class="name">东门球机</span><span class="dot on"></span></div>
+            <div class="tree-row"><span class="arrow"></span><span class="icon">📷</span><span class="name">停车场入口</span><span class="dot off"></span></div>
+          </div>
+          <div class="tree-row"><span class="arrow">▼</span><span class="icon">📁</span><span class="name">西区</span></div>
+          <div class="tree-children">
+            <div class="tree-row"><span class="arrow"></span><span class="icon">📷</span><span class="name">仓库通道</span><span class="dot on"></span></div>
+            <div class="tree-row"><span class="arrow"></span><span class="icon">📷</span><span class="name">卸货区</span><span class="dot on"></span></div>
+          </div>
+          <div class="tree-row"><span class="arrow">▶</span><span class="icon">📁</span><span class="name">办公楼</span></div>
+        </div>
+      </div>
+      <div class="tree-ft"><span>在线 4 / 6</span><span>双击上墙</span></div>
     </div>
-    <div class="grid-4">
-      <div class="card"><div class="stat-label">设备总数</div><div class="stat-value" style="color:#2563eb">128</div></div>
-      <div class="card"><div class="stat-label">在线</div><div class="stat-value" style="color:#10b981">96</div></div>
-      <div class="card"><div class="stat-label">未处理告警</div><div class="stat-value" style="color:#f59e0b">7</div></div>
-      <div class="card"><div class="stat-label">本月账单</div><div class="stat-value">¥2,480</div></div>
-    </div>
-    <div class="card">
-      <div style="font-size:14px;font-weight:600;margin-bottom:12px">常用功能</div>
-      <div class="quick">
-        <a href="live.html">实时监控</a>
-        <a href="playback.html">录像回放</a>
-        <a href="devices.html">我的设备</a>
-        <a href="alarms.html">查看告警</a>
+    <div class="main">
+      <div class="main-hd">
+        <div><h1>工作台</h1><div class="sub">设备概览 · 多画面大盘 · 最近告警</div></div>
+        <div class="toolbar">
+          <div class="seg"><button class="active">4 画面</button><button onclick="location.href='live.html'">9 画面</button></div>
+          <button class="btn btn-primary" onclick="location.href='live.html'">进入实时大盘</button>
+        </div>
+      </div>
+      <div class="main-body">
+        <div class="stats">
+          <div class="stat"><div class="l">设备总数</div><div class="v">128</div><div class="s">通道 256</div></div>
+          <div class="stat"><div class="l">在线</div><div class="v" style="color:#22c55e">96</div><div class="s up">在线率 75%</div></div>
+          <div class="stat"><div class="l">离线</div><div class="v" style="color:#f87171">32</div><div class="s">需关注 5</div></div>
+          <div class="stat"><div class="l">未处理告警</div><div class="v" style="color:#fbbf24">7</div><div class="s">近 1 小时 +2</div></div>
+          <div class="stat"><div class="l">今日录像</div><div class="v">1.2 TB</div><div class="s">存储余量 38%</div></div>
+        </div>
+        <div class="split" style="grid-template-columns:1.4fr .8fr">
+          <div>
+            <div class="panel-hd" style="padding:0 0 10px;border:none">
+              <span>重点画面（大盘）</span>
+              <a href="live.html" style="color:#93c5fd;font-size:12px;font-weight:400">全部预览 →</a>
+            </div>
+            <div class="wall g4">
+              <div class="cell active"><div class="gridbg"></div><span class="tag">直播</span><div class="ph"><strong>东门枪机</strong>1001</div><div class="meta"><span>东区</span><span>1080P</span></div></div>
+              <div class="cell"><div class="gridbg"></div><span class="tag">直播</span><div class="ph"><strong>东门球机</strong>1002</div><div class="meta"><span>东区</span><span>720P</span></div></div>
+              <div class="cell"><div class="gridbg"></div><span class="tag">直播</span><div class="ph"><strong>仓库通道</strong>1004</div><div class="meta"><span>西区</span><span>1080P</span></div></div>
+              <div class="cell"><div class="gridbg"></div><span class="tag off">离线</span><div class="ph"><strong>停车场入口</strong>1003</div><div class="meta"><span>东区</span><span>—</span></div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-hd">最近告警 <a href="alarms.html" style="color:#93c5fd;font-size:12px;font-weight:400">全部</a></div>
+            <table class="table">
+              <tr><td>11:42</td><td>移动侦测</td><td><span class="badge badge-warn">未处理</span></td></tr>
+              <tr><td>11:15</td><td>设备离线</td><td><span class="badge badge-danger">紧急</span></td></tr>
+              <tr><td>10:03</td><td>断流</td><td><span class="badge badge-off">已处理</span></td></tr>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   </div>
