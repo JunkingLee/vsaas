@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>语音对讲 · 客户操作台</title>
+<link rel="stylesheet" href="tenant.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><i>VS</i> 监控中心</div>
+    <nav class="top-nav">
+      <a href="index.html">工作台</a>
+      <a href="live.html">实时预览</a>
+      <a class="active" href="talk.html">语音对讲</a>
+      <a href="tvwall.html">电视墙</a>
+      <a href="acl.html">通道权限</a>
+    </nav>
+    <div class="top-right"><span class="pill">租户：演示园区</span></div>
+  </header>
+  <div class="workspace">
+    <div class="tree-panel">
+      <div class="tree-hd"><input placeholder="搜索通道" /></div>
+      <div class="tree-body">
+        <div class="tree-row active"><span class="icon">📷</span><span class="name">东门枪机</span><span class="dot on"></span></div>
+        <div class="tree-row"><span class="icon">📷</span><span class="name">东门球机</span><span class="dot on"></span></div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="main-hd"><div><h1>语音对讲</h1><div class="sub">选通道 · 按住说话 · 通话记录</div></div></div>
+      <div class="main-body">
+        <div class="split">
+          <div class="panel">
+            <div class="panel-hd">可选通道（需对讲权限）</div>
+            <div class="list-item"><span>东门枪机</span><button class="btn btn-primary" type="button" style="padding:4px 10px">对讲</button></div>
+            <div class="list-item"><span>东门球机</span><button class="btn btn-primary" type="button" style="padding:4px 10px">对讲</button></div>
+            <div class="list-item"><span style="color:var(--muted)">停车场 · 无权限</span><button class="btn" type="button" style="padding:4px 10px" disabled>不可用</button></div>
+          </div>
+          <div class="panel">
+            <div class="panel-hd">对讲面板 · 东门枪机</div>
+            <div class="panel-bd talk-panel">
+              <div style="font-size:13px;color:var(--muted)">状态：<span style="color:#4ade80">已连接</span> · 86ms</div>
+              <div class="talk-wave active"></div>
+              <div class="mic-btn" id="mic">按住说话</div>
+              <div class="chip-row" style="justify-content:center"><span class="chip on">半双工</span><span class="chip">全双工</span></div>
+              <div class="slider-row"><span>麦克风</span><input type="range" value="70" /></div>
+              <div class="slider-row"><span>扬声器</span><input type="range" value="80" /></div>
+              <button class="btn" style="width:100%;margin-top:8px;border-color:#ef4444;color:#f87171" type="button">挂断</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const mic=document.getElementById('mic');
+mic.onmousedown=()=>{mic.classList.add('live');mic.textContent='松开结束';};
+mic.onmouseup=()=>{mic.classList.remove('live');mic.textContent='按住说话';};
+</script>
+</body>
+</html>
