@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>登录 · VSaaS 原型</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:system-ui,sans-serif;display:flex;background:#0b0f14;color:#e5e7eb}
+.left{flex:1.1;background:radial-gradient(ellipse at 20% 30%, rgba(59,130,246,.25), transparent 50%),radial-gradient(ellipse at 80% 70%, rgba(6,182,212,.15), transparent 45%),linear-gradient(160deg,#0f172a,#020617);padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.left h1{font-size:32px;letter-spacing:-.03em;margin-top:80px}
+.left p{color:#9ca3af;margin-top:12px;max-width:420px;line-height:1.7;font-size:14px}
+.features{display:grid;gap:12px;max-width:420px}
+.feat{padding:12px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.feat b{display:block;font-size:13px;margin-bottom:2px}
+.feat span{font-size:12px;color:#9ca3af}
+.right{flex:.9;display:grid;place-items:center;padding:32px;background:#0f1419}
+.card{width:100%;max-width:380px;background:#1a2332;border:1px solid #2d3a4f;border-radius:16px;padding:32px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.card h2{font-size:20px;margin-bottom:6px}
+.card .sub{color:#9ca3af;font-size:13px;margin-bottom:24px}
+label{display:block;font-size:12px;color:#9ca3af;margin-bottom:6px}
+input{width:100%;padding:11px 12px;border-radius:8px;border:1px solid #2d3a4f;background:#243044;color:#e5e7eb;margin-bottom:16px;font-size:14px}
+input:focus{outline:none;border-color:#3b82f6}
+button{width:100%;padding:12px;border:none;border-radius:8px;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;font-weight:600;cursor:pointer;font-size:14px}
+.tip{text-align:center;margin-top:16px;font-size:12px;color:#6b7280}
+a{color:#93c5fd;font-size:12px}
+@media(max-width:800px){.left{display:none}}
+</style>
+</head>
+<body>
+<div class="left">
+  <div style="font-weight:700;letter-spacing:.04em">VSaaS CONSOLE</div>
+  <div>
+    <h1>视频监控云<br/>统一运维台</h1>
+    <p>多租户接入 · 实时预览 · 录像回放 · 告警与计费。</p>
+  </div>
+  <div class="features">
+    <div class="feat"><b>多租户隔离</b><span>JWT + 租户上下文</span></div>
+    <div class="feat"><b>流媒体闭环</b><span>SRS / HLS / 录制</span></div>
+    <div class="feat"><b>计量计费</b><span>套餐·出账·欠费</span></div>
+  </div>
+</div>
+<div class="right">
+  <div class="card">
+    <h2>登录控制台</h2>
+    <p class="sub">使用租户管理员账号</p>
+    <label>用户名</label>
+    <input value="admin" />
+    <label>密码</label>
+    <input type="password" value="********" />
+    <button onclick="location.href='dashboard.html'">登 录</button>
+    <p class="tip">admin / admin123 · <a href="index.html">返回目录</a></p>
+  </div>
+</div>
+</body>
+</html>
