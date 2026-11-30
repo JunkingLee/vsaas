@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>我的设备 · 客户操作台原型</title>
+<link rel="stylesheet" href="tenant.css" />
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="brand-logo">VS</div><div><strong>监控中心</strong><span>客户操作台原型</span></div></div>
+  <nav class="nav">
+    <a href="index.html">首页</a><a class="active" href="devices.html">我的设备</a><a href="live.html">实时监控</a>
+    <a href="playback.html">录像回放</a><a href="alarms.html">告警</a><a href="billing.html">我的账单</a><a href="account.html">账号</a>
+  </nav>
+  <div class="links"><a href="../index.html">原型总览</a></div>
+</aside>
+<div class="main">
+  <header class="topbar"><b>我的设备</b><div class="top-right"><span>租户：演示园区</span></div></header>
+  <div class="content">
+    <div class="page-hd"><div><h1>我的设备</h1><p>本租户摄像头与通道</p></div><button class="btn btn-primary">刷新</button></div>
+    <div class="toolbar">
+      <input class="input" placeholder="搜索设备名称" style="width:200px" />
+      <select class="select"><option>全部状态</option><option>在线</option><option>离线</option></select>
+      <button class="btn btn-ghost">查询</button>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="table">
+        <thead><tr><th>名称</th><th>编码</th><th>协议</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr><td>园区东门枪机</td><td>demo-cam-001</td><td>RTSP</td><td><span class="badge badge-on">在线</span></td><td><a href="live.html" style="color:#2563eb">预览</a></td></tr>
+          <tr><td>停车场球机</td><td>demo-cam-002</td><td>GB28181</td><td><span class="badge badge-off">离线</span></td><td><a href="live.html" style="color:#2563eb">预览</a></td></tr>
+          <tr><td>仓库通道</td><td>demo-cam-003</td><td>RTSP</td><td><span class="badge badge-on">在线</span></td><td><a href="live.html" style="color:#2563eb">预览</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>
