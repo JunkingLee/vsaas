@@ -9,3 +9,9 @@ target/
 .DS_Store
 *.swp
 .env
+
+# 部署密钥与证书，绝不入库
+docker/prod/.env
+docker/prod/certs/
+*.pem
+frontend/dist/

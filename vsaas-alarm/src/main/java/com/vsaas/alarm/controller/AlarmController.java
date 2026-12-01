@@ -4,10 +4,13 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.vsaas.alarm.entity.AlarmRecord;
 import com.vsaas.alarm.mapper.AlarmRecordMapper;
+import com.vsaas.alarm.ws.AlarmWebSocketHandler;
 import com.vsaas.common.core.BusinessException;
 import com.vsaas.common.core.Result;
+import com.vsaas.common.security.RequireRole;
 import com.vsaas.common.mq.DomainEvent;
 import com.vsaas.common.mq.EventPublisher;
+import com.vsaas.common.security.SignedTokenService;
 import com.vsaas.common.tenant.TenantContext;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -21,6 +24,7 @@ public class AlarmController {
 
     private final AlarmRecordMapper alarmMapper;
     private final EventPublisher eventPublisher;
+    private final SignedTokenService tokens;
 
     @GetMapping("/list")
     public Result<Page<AlarmRecord>> list(
@@ -38,6 +42,7 @@ public class AlarmController {
         return Result.success(alarmMapper.selectPage(p, q));
     }
 
+    @RequireRole(value = {"TENANT_ADMIN", "OPERATOR"}, allowInternal = true)
     @PostMapping("/report")
     public Result<Void> report(@RequestBody AlarmRecord alarm) {
         Long tenantId = requireTenant();
@@ -60,6 +65,15 @@ public class AlarmController {
         return Result.success();
     }
 
+    /** 浏览器 WebSocket 无法带 Authorization 头：先用 JWT 换取 60 秒有效的一次性连接票据 */
+    @GetMapping("/ws-ticket")
+    public Result<java.util.Map<String, Object>> wsTicket() {
+        Long tenantId = requireTenant();
+        String ticket = tokens.sign(AlarmWebSocketHandler.PURPOSE, String.valueOf(tenantId), 60);
+        return Result.success(java.util.Map.of("ticket", ticket, "expiresIn", 60));
+    }
+
+    @RequireRole({"TENANT_ADMIN", "OPERATOR"})
     @PutMapping("/{id}/handle")
     public Result<Void> handle(@PathVariable Long id) {
         Long tenantId = requireTenant();

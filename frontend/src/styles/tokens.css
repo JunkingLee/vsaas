@@ -1,0 +1,44 @@
+/* 设计令牌：控制室语汇——石墨黑的侧栏与视频墙、冷灰纸面、镜头青作主色、tally 红只用于"正在录制/告警" */
+@import '@fontsource-variable/instrument-sans/index.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+:root {
+  --ink: #17222d;
+  --ink-2: #223140;
+  --ink-line: #2d3d4d;
+  --paper: #f2f5f7;
+  --surface: #ffffff;
+  --line: #d9e0e6;
+  --line-soft: #e8edf1;
+  --text: #17222d;
+  --text-2: #4d5d6c;
+  --text-3: #6f7f8e;
+  --lens: #0b7a84;
+  --lens-strong: #08636b;
+  --lens-wash: #e3f2f3;
+  --tally: #e0372a;
+  --tally-wash: #fdeceb;
+  --amber: #c27c0e;
+  --amber-wash: #fbf1de;
+  --moss: #2a8a57;
+  --moss-wash: #e4f3ea;
+
+  --font-ui: 'Instrument Sans Variable', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --font-timecode: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 28px;
+
+  --r-sm: 4px;
+  --r-md: 8px;
+  --sidebar-w: 224px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

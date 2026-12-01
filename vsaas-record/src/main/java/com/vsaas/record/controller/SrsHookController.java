@@ -14,6 +14,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
 import com.vsaas.common.mq.DomainEvent;
 import com.vsaas.common.mq.EventPublisher;
+import com.vsaas.common.security.InternalAuth;
+import com.vsaas.common.security.PlayTokenService;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -30,7 +33,13 @@ public class SrsHookController {
     private final RecordFileMapper fileMapper;
     private final RecordStorageService storageService;
     private final EventPublisher eventPublisher;
+    private final InternalAuth internalAuth;
+    private final PlayTokenService playTokenService;
     private final RestTemplate restTemplate = new RestTemplate();
+
+    /** 允许免令牌推流的来源 IP（如自建 WVP/ZLM 媒体节点），逗号分隔 */
+    @Value("${vsaas.hook.publish-trusted-ips:}")
+    private String trustedPublishIps;
 
     @Value("${vsaas.alarm.report-url:http://127.0.0.1:8006/api/alarm/report}")
     private String alarmReportUrl;
@@ -41,7 +50,38 @@ public class SrsHookController {
     @PostMapping("/on_publish")
     public Map<String, Object> onPublish(@RequestBody SrsHookEvent event) {
         log.info("SRS on_publish stream={} ip={}", event.getStream(), event.getIp());
+        if (isTrustedPublisher(event.getIp())) {
+            return Map.of("code", 0);
+        }
+        if (!playTokenService.verifyPublish(event.getStream(), queryToken(event.getParam()))) {
+            log.warn("拒绝未授权推流 stream={} ip={}", event.getStream(), event.getIp());
+            return Map.of("code", 403);
+        }
         return Map.of("code", 0);
+    }
+
+    /** 播放鉴权：令牌绑定 streamKey，租户 A 的令牌不能拉租户 B 的流 */
+    @PostMapping("/on_play")
+    public Map<String, Object> onPlay(@RequestBody SrsHookEvent event) {
+        if (!playTokenService.verifyPlay(event.getStream(), queryToken(event.getParam()))) {
+            log.warn("拒绝未授权播放 stream={} ip={}", event.getStream(), event.getIp());
+            return Map.of("code", 403);
+        }
+        return Map.of("code", 0);
+    }
+
+    private boolean isTrustedPublisher(String ip) {
+        if (ip == null || trustedPublishIps == null || trustedPublishIps.isBlank()) return false;
+        for (String t : trustedPublishIps.split(",")) {
+            if (t.trim().equals(ip)) return true;
+        }
+        return false;
+    }
+
+    private static String queryToken(String param) {
+        if (param == null || param.isBlank()) return null;
+        String q = param.startsWith("?") ? param : "?" + param;
+        return UriComponentsBuilder.fromUriString("http://x/" + q).build().getQueryParams().getFirst("token");
     }
 
     @PostMapping("/on_unpublish")
@@ -129,10 +169,7 @@ public class SrsHookController {
     }
 
     private void reportAlarm(Long tenantId, Long channelId, String type, String content) {
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        headers.set("X-Tenant-Id", String.valueOf(tenantId));
-        headers.set("X-User-Id", "0");
+        HttpHeaders headers = internalAuth.headers(tenantId);
         Map<String, Object> body = new HashMap<>();
         body.put("channelId", channelId);
         body.put("alarmType", type);

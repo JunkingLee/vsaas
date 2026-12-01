@@ -6,6 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
+import org.springframework.web.socket.handler.ConcurrentWebSocketSessionDecorator;
 
 import java.util.Map;
 import java.util.Set;
@@ -19,11 +20,13 @@ public class AlarmWsHub {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     public void register(Long tenantId, WebSocketSession session) {
-        sessions.computeIfAbsent(tenantId, k -> ConcurrentHashMap.newKeySet()).add(session);
+        // 原生 session 的 sendMessage 非线程安全，并发推送会抛 IllegalStateException
+        sessions.computeIfAbsent(tenantId, k -> ConcurrentHashMap.newKeySet())
+                .add(new ConcurrentWebSocketSessionDecorator(session, 5000, 256 * 1024));
     }
 
     public void unregister(WebSocketSession session) {
-        sessions.values().forEach(set -> set.remove(session));
+        sessions.values().forEach(set -> set.removeIf(s -> s.getId().equals(session.getId())));
     }
 
     public void pushToTenant(Long tenantId, DomainEvent event) {

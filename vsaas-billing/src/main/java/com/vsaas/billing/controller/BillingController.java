@@ -11,6 +11,7 @@ import com.vsaas.billing.service.BillingEngineService;
 import com.vsaas.billing.service.ArrearsService;
 import com.vsaas.common.core.BusinessException;
 import com.vsaas.common.core.Result;
+import com.vsaas.common.security.RequireRole;
 import com.vsaas.common.tenant.TenantContext;
 import com.vsaas.common.mq.DomainEvent;
 import com.vsaas.common.mq.EventPublisher;
@@ -25,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
+@RequireRole("TENANT_ADMIN")
 @RequestMapping("/api/billing")
 @RequiredArgsConstructor
 public class BillingController {
@@ -35,6 +37,8 @@ public class BillingController {
     private final ArrearsService arrearsService;
     private final EventPublisher eventPublisher;
 
+    /** 用量由系统内部上报，租户不能自报（否则可少报用量） */
+    @RequireRole(value = "PLATFORM_ADMIN", allowInternal = true)
     @PostMapping("/usage/report")
     public Result<Void> reportUsage(@RequestBody BillingUsage usage) {
         Long tenantId = requireTenant();
@@ -102,6 +106,7 @@ public class BillingController {
     @PostMapping("/bill/generate")
     public Result<BillingBill> generateBill(@RequestParam String billMonth) {
         Long tenantId = requireTenant();
+        checkMonth(billMonth);
         return Result.success(billingEngineService.generateMonthlyBill(tenantId, billMonth));
     }
 
@@ -116,9 +121,17 @@ public class BillingController {
         return Result.success(billingEngineService.previewAmount(tenantId, billMonth));
     }
 
+    @RequireRole("PLATFORM_ADMIN")
     @PostMapping("/bill/generate/force")
-    public Result<BillingBill> forceGenerate(@RequestParam String billMonth) {
-        Long tenantId = requireTenant();
+    public Result<BillingBill> forceGenerate(@RequestParam Long tenantId, @RequestParam String billMonth) {
+        checkMonth(billMonth);
+        long paid = billMapper.selectCount(new LambdaQueryWrapper<BillingBill>()
+                .eq(BillingBill::getTenantId, tenantId)
+                .eq(BillingBill::getBillMonth, billMonth)
+                .eq(BillingBill::getStatus, 1));
+        if (paid > 0) {
+            throw new BusinessException(400, "该月账单已支付，禁止重新生成");
+        }
         billMapper.delete(new LambdaQueryWrapper<BillingBill>()
                 .eq(BillingBill::getTenantId, tenantId)
                 .eq(BillingBill::getBillMonth, billMonth));
@@ -131,19 +144,10 @@ public class BillingController {
         return Result.success(arrearsService.status(tenantId));
     }
 
-    @PostMapping("/bill/{id}/pay")
-    public Result<Void> payBill(@PathVariable Long id) {
-        Long tenantId = requireTenant();
-        BillingBill bill = billMapper.selectById(id);
-        if (bill == null || !bill.getTenantId().equals(tenantId)) {
-            throw new BusinessException(404, "账单不存在");
+    private static void checkMonth(String m) {
+        if (m == null || !m.matches("\\d{4}-(0[1-9]|1[0-2])")) {
+            throw new BusinessException(400, "billMonth 格式应为 yyyy-MM");
         }
-        BillingBill upd = new BillingBill();
-        upd.setId(id);
-        upd.setStatus(1);
-        upd.setPaidAmount(bill.getTotalAmount());
-        billMapper.updateById(upd);
-        return Result.success();
     }
 
     private Long requireTenant() {

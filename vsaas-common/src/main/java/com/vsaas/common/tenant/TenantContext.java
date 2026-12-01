@@ -1,27 +1,29 @@
 package com.vsaas.common.tenant;
 
-public class TenantContext {
-    private static final ThreadLocal<Long> TENANT_ID = new ThreadLocal<>();
-    private static final ThreadLocal<Long> USER_ID = new ThreadLocal<>();
+import com.vsaas.common.security.AuthPrincipal;
 
-    public static void setTenantId(Long tenantId) {
-        TENANT_ID.set(tenantId);
-    }
+/** 请求级身份上下文。只由 AuthFilter 写入，业务代码只读。 */
+public class TenantContext {
+    private static final ThreadLocal<AuthPrincipal> PRINCIPAL = new ThreadLocal<>();
+
+    public static void set(AuthPrincipal p) { PRINCIPAL.set(p); }
+
+    public static AuthPrincipal principal() { return PRINCIPAL.get(); }
 
     public static Long getTenantId() {
-        return TENANT_ID.get();
-    }
-
-    public static void setUserId(Long userId) {
-        USER_ID.set(userId);
+        AuthPrincipal p = PRINCIPAL.get();
+        return p == null ? null : p.tenantId();
     }
 
     public static Long getUserId() {
-        return USER_ID.get();
+        AuthPrincipal p = PRINCIPAL.get();
+        return p == null ? null : p.userId();
     }
 
-    public static void clear() {
-        TENANT_ID.remove();
-        USER_ID.remove();
+    public static boolean isPlatformAdmin() {
+        AuthPrincipal p = PRINCIPAL.get();
+        return p != null && p.platformAdmin();
     }
+
+    public static void clear() { PRINCIPAL.remove(); }
 }

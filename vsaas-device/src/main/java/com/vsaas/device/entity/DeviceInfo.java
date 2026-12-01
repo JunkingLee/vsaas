@@ -3,6 +3,7 @@ package com.vsaas.device.entity;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -19,6 +20,8 @@ public class DeviceInfo {
     private String ip;
     private Integer port;
     private String username;
+    /** 摄像头凭据只写不读，接口响应中不得回显 */
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
     private Integer status;
     private LocalDateTime lastOnlineAt;

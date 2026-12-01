@@ -3,6 +3,7 @@ package com.vsaas.user.controller;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vsaas.common.core.BusinessException;
 import com.vsaas.common.core.Result;
+import com.vsaas.common.security.RequireRole;
 import com.vsaas.common.tenant.TenantContext;
 import com.vsaas.user.entity.SysOrg;
 import com.vsaas.user.mapper.SysOrgMapper;
@@ -30,6 +31,7 @@ public class OrgController {
                         .orderByAsc(SysOrg::getId)));
     }
 
+    @RequireRole("TENANT_ADMIN")
     @PostMapping
     public Result<SysOrg> create(@RequestBody SysOrg org) {
         Long tenantId = requireTenant();
@@ -41,6 +43,7 @@ public class OrgController {
         return Result.success(org);
     }
 
+    @RequireRole("TENANT_ADMIN")
     @PutMapping("/{id}")
     public Result<Void> update(@PathVariable Long id, @RequestBody SysOrg org) {
         Long tenantId = requireTenant();
@@ -54,6 +57,7 @@ public class OrgController {
         return Result.success();
     }
 
+    @RequireRole("TENANT_ADMIN")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         Long tenantId = requireTenant();

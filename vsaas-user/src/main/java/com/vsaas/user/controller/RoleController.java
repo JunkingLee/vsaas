@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.vsaas.common.core.BusinessException;
 import com.vsaas.common.core.Result;
+import com.vsaas.common.security.RequireRole;
 import com.vsaas.common.tenant.TenantContext;
 import com.vsaas.user.entity.SysRole;
 import com.vsaas.user.entity.SysRoleMenu;
@@ -17,6 +18,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @RestController
+@RequireRole("TENANT_ADMIN")
 @RequestMapping("/api/role")
 @RequiredArgsConstructor
 public class RoleController {
@@ -39,6 +41,7 @@ public class RoleController {
     @PostMapping
     public Result<SysRole> create(@RequestBody SysRole role) {
         Long tenantId = requireTenant();
+        checkRoleCode(role.getRoleCode());
         role.setTenantId(tenantId);
         role.setStatus(1);
         role.setCreatedAt(LocalDateTime.now());
@@ -50,6 +53,7 @@ public class RoleController {
     @PutMapping("/{id}")
     public Result<Void> update(@PathVariable Long id, @RequestBody SysRole role) {
         Long tenantId = requireTenant();
+        if (role.getRoleCode() != null) checkRoleCode(role.getRoleCode());
         SysRole exist = roleMapper.selectById(id);
         if (exist == null || !exist.getTenantId().equals(tenantId)) {
             throw new BusinessException(404, "觙色不存在");
@@ -75,6 +79,10 @@ public class RoleController {
 
     @GetMapping("/{id}/menus")
     public Result<List<Long>> getRoleMenus(@PathVariable Long id) {
+        SysRole owner = roleMapper.selectById(id);
+        if (owner == null || !owner.getTenantId().equals(requireTenant())) {
+            throw new BusinessException(404, "角色不存在");
+        }
         List<SysRoleMenu> list = roleMenuMapper.selectList(
                 new LambdaQueryWrapper<SysRoleMenu>().eq(SysRoleMenu::getRoleId, id));
         return Result.success(list.stream().map(SysRoleMenu::getMenuId).collect(Collectors.toList()));
@@ -97,6 +105,16 @@ public class RoleController {
             }
         }
         return Result.success();
+    }
+
+    /** PLATFORM_ 前缀为保留角色码，租户管理员不能自建，否则可以提权 */
+    private void checkRoleCode(String code) {
+        if (code == null || code.isBlank()) {
+            throw new BusinessException(400, "角色编码不能为空");
+        }
+        if (code.toUpperCase().startsWith("PLATFORM_") && !TenantContext.isPlatformAdmin()) {
+            throw new BusinessException(403, "该角色编码为系统保留");
+        }
     }
 
     private Long requireTenant() {

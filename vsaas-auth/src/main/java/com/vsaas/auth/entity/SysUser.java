@@ -19,6 +19,8 @@ public class SysUser {
     private String phone;
     private String email;
     private Integer status;
+    /** 令牌版本：登出/改密时自增，使旧 refresh token 失效 */
+    private Integer tokenVersion;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

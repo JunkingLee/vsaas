@@ -7,7 +7,7 @@ spring:
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:vsaas}
     username: ${DB_USER:vsaas}
-    password: ${DB_PASSWORD:vsaas123}
+    password: ${DB_PASSWORD:}
     driver-class-name: org.postgresql.Driver
   cloud:
     nacos:
@@ -24,21 +24,37 @@ mybatis-plus:
 
 vsaas:
   jwt:
-    secret: ${VSAAS_JWT_SECRET:vsaas-jwt-secret-key-2026-please-change-it-to-very-long-string-at-least-32-bytes}
+    secret: ${VSAAS_JWT_SECRET:}
+  token:
+    secret: ${VSAAS_TOKEN_SECRET:}
+  security:
+    internal-secret: ${VSAAS_INTERNAL_SECRET:}
+    platform-tenant-id: 1
+  cors:
+    allowed-origins: ${VSAAS_CORS_ORIGINS:}
+  hook:
+    secret: ${VSAAS_HOOK_SECRET:}
   billing:
     overdue-days: 15
     arrears-enforce: true
     monthly-cron: "0 0 2 1 * ?"
+  env: ${VSAAS_ENV:prod}
   pay:
-    provider: ${VSAAS_PAY_PROVIDER:mock}
+    # 留空=不开通在线支付；可选 alipay / wechat；mock 仅限 VSAAS_ENV=dev
+    provider: ${VSAAS_PAY_PROVIDER:}
     wechat:
       app-id: ${WECHAT_APP_ID:}
       mch-id: ${WECHAT_MCH_ID:}
+      serial-no: ${WECHAT_SERIAL_NO:}
+      private-key: ${WECHAT_PRIVATE_KEY:}
+      public-key: ${WECHAT_PUBLIC_KEY:}
       api-v3-key: ${WECHAT_API_V3_KEY:}
-      notify-url: ${WECHAT_NOTIFY_URL:http://127.0.0.1:8007/api/billing/pay/callback}
+      notify-url: ${WECHAT_NOTIFY_URL:}
     alipay:
       app-id: ${ALIPAY_APP_ID:}
-      notify-url: ${ALIPAY_NOTIFY_URL:http://127.0.0.1:8007/api/billing/pay/callback}
+      private-key: ${ALIPAY_PRIVATE_KEY:}
+      public-key: ${ALIPAY_PUBLIC_KEY:}
+      notify-url: ${ALIPAY_NOTIFY_URL:}
       return-url: ${ALIPAY_RETURN_URL:}
   mq:
     rabbit-enabled: ${VSAAS_MQ_RABBIT:false}

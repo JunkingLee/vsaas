@@ -33,10 +33,6 @@ INSERT INTO sys_org (tenant_id, parent_id, org_name, org_code, sort, status)
 VALUES (1, 0, '总部', 'HQ', 1, 1)
 ON CONFLICT DO NOTHING;
 
-INSERT INTO sys_role (tenant_id, role_code, role_name, remark, status)
-VALUES (1, 'admin', '管理员', '演示管理员觙色', 1)
-ON CONFLICT DO NOTHING;
-
 CREATE TABLE IF NOT EXISTS sys_audit_log (
     id              BIGSERIAL PRIMARY KEY,
     tenant_id       BIGINT,

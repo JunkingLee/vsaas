@@ -7,7 +7,7 @@ spring:
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:vsaas}
     username: ${DB_USER:vsaas}
-    password: ${DB_PASSWORD:vsaas123}
+    password: ${DB_PASSWORD:}
     driver-class-name: org.postgresql.Driver
   cloud:
     nacos:
@@ -28,10 +28,17 @@ mybatis-plus:
 
 vsaas:
   jwt:
-    secret: ${VSAAS_JWT_SECRET:vsaas-jwt-secret-key-2026-please-change-it-to-very-long-string-at-least-32-bytes}
+    secret: ${VSAAS_JWT_SECRET:}
+  token:
+    secret: ${VSAAS_TOKEN_SECRET:}
+  security:
+    internal-secret: ${VSAAS_INTERNAL_SECRET:}
+    platform-tenant-id: 1
+  cors:
+    allowed-origins: ${VSAAS_CORS_ORIGINS:}
   hook:
     secret: ${VSAAS_HOOK_SECRET:}
-    auth-enabled: ${VSAAS_HOOK_AUTH_ENABLED:false}
+    auth-enabled: ${VSAAS_HOOK_AUTH_ENABLED:true}
   alarm:
     report-url: ${ALARM_REPORT_URL:http://127.0.0.1:8006/api/alarm/report}
   record:
@@ -39,8 +46,8 @@ vsaas:
     cleanup-cron: "0 0 4 * * ?"
   storage:
     endpoint: ${MINIO_ENDPOINT:http://127.0.0.1:9000}
-    access-key: ${MINIO_ACCESS_KEY:minioadmin}
-    secret-key: ${MINIO_SECRET_KEY:minioadmin123}
+    access-key: ${MINIO_ACCESS_KEY:}
+    secret-key: ${MINIO_SECRET_KEY:}
     bucket: ${MINIO_BUCKET:vsaas-record}
 
 logging:

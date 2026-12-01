@@ -17,6 +17,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 import com.vsaas.common.mq.DomainEvent;
 import com.vsaas.common.mq.EventPublisher;
+import com.vsaas.common.security.InternalAuth;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -31,6 +32,7 @@ public class DeviceOfflineCheckJob {
     private final DeviceInfoMapper deviceInfoMapper;
     private final DeviceChannelMapper channelMapper;
     private final EventPublisher eventPublisher;
+    private final InternalAuth internalAuth;
     private final RestTemplate restTemplate = new RestTemplate();
 
     @Value("${vsaas.device.heartbeat-timeout-seconds:120}")
@@ -84,10 +86,7 @@ public class DeviceOfflineCheckJob {
 
     private void reportOfflineAlarm(DeviceInfo d) {
         try {
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            headers.set("X-Tenant-Id", String.valueOf(d.getTenantId()));
-            headers.set("X-User-Id", "0");
+            HttpHeaders headers = internalAuth.headers(d.getTenantId());
             Map<String, Object> body = new HashMap<>();
             body.put("channelId", null);
             body.put("alarmType", "device_offline");

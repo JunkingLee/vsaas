@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.vsaas.common.core.BusinessException;
 import com.vsaas.common.core.Result;
+import com.vsaas.common.security.RequireRole;
 import com.vsaas.common.tenant.TenantContext;
 import com.vsaas.device.entity.DeviceChannel;
 import com.vsaas.device.entity.DeviceInfo;
@@ -54,6 +55,7 @@ public class ChannelController {
         return Result.success(list);
     }
 
+    @RequireRole({"TENANT_ADMIN", "OPERATOR"})
     @PostMapping
     public Result<DeviceChannel> create(@RequestBody DeviceChannel channel) {
         Long tenantId = requireTenant();
@@ -73,6 +75,7 @@ public class ChannelController {
         return Result.success(channel);
     }
 
+    @RequireRole({"TENANT_ADMIN", "OPERATOR"})
     @PutMapping("/{id}")
     public Result<Void> update(@PathVariable Long id, @RequestBody DeviceChannel channel) {
         Long tenantId = requireTenant();
@@ -87,6 +90,7 @@ public class ChannelController {
         return Result.success();
     }
 
+    @RequireRole({"TENANT_ADMIN", "OPERATOR"})
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         Long tenantId = requireTenant();

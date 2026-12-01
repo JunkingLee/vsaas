@@ -32,12 +32,9 @@ CREATE TABLE IF NOT EXISTS billing_bill_item (
     amount          DECIMAL(12,2) NOT NULL
 );
 
-INSERT INTO sys_tenant (id, tenant_code, tenant_name, status) VALUES (1, 'demo', '演示租户', 1)
-ON CONFLICT DO NOTHING;
+-- 注意：不再在 schema 脚本里预置任何账号。首个平台管理员由 auth 服务按
+-- VSAAS_BOOTSTRAP_ADMIN_PASSWORD 在首次启动时创建（见 AdminBootstrapRunner）。
 
-INSERT INTO sys_user (tenant_id, username, password, real_name, status)
-VALUES (1, 'admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', '超级管理员', 1)
-ON CONFLICT DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS sys_role (
     id              BIGSERIAL PRIMARY KEY,

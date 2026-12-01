@@ -2,6 +2,7 @@ package com.vsaas.user.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.vsaas.common.core.Result;
+import com.vsaas.common.security.RequireRole;
 import com.vsaas.user.entity.SysMenu;
 import com.vsaas.user.mapper.SysMenuMapper;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +26,7 @@ public class MenuController {
         return Result.success(list);
     }
 
+    @RequireRole("PLATFORM_ADMIN")
     @PostMapping
     public Result<SysMenu> create(@RequestBody SysMenu menu) {
         if (menu.getParentId() == null) menu.setParentId(0L);

@@ -1,5 +1,9 @@
 # VSaaS 视频监控云平台
 
+> **⚠ 生产部署请先阅读 [docker/prod/README-PROD.md](docker/prod/README-PROD.md) 与 [docs/07-商用加固变更说明.md](docs/07-商用加固变更说明.md)。**
+> 服务现在要求显式配置密钥（缺失即拒绝启动）；本地体验请用 `docker/docker-compose.full.yml`。
+
+
 Java 21 + Spring Boot 3.3 + SRS + APISIX + PostgreSQL + MinIO + Vue3
 
 ## 设计文档

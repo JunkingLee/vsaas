@@ -3,7 +3,7 @@ apisix:
   enable_admin: true
   enable_control: true
   control:
-    ip: "0.0.0.0"
+    ip: "127.0.0.1"
     port: 9092
 
 deployment:
@@ -13,10 +13,10 @@ deployment:
   admin:
     admin_key:
       - name: admin
-        key: edd1c9f034335f136f87ad84b625c8f1
+        key: ${{APISIX_ADMIN_KEY}}   # 通过环境变量注入，必须自行生成随机值
         role: admin
     allow_admin:
-      - 0.0.0.0/0
+      - 127.0.0.1/32
   etcd:
     host:
       - "http://etcd:2379"
@@ -26,5 +26,5 @@ deployment:
 plugin_attr:
   prometheus:
     export_addr:
-      ip: "0.0.0.0"
+      ip: "127.0.0.1"
       port: 9091

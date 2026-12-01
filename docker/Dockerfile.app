@@ -25,6 +25,7 @@ RUN mvn -B -pl ${MODULE} -am -DskipTests package \
 FROM eclipse-temurin:21-jre-jammy
 WORKDIR /app
 ENV JAVA_OPTS="-Xms256m -Xmx512m -XX:+UseG1GC"
-COPY --from=build /src/app.jar /app/app.jar
-EXPOSE 8080
+RUN groupadd -r vsaas && useradd -r -g vsaas -d /app vsaas
+COPY --from=build --chown=vsaas:vsaas /src/app.jar /app/app.jar
+USER vsaas
 ENTRYPOINT ["sh","-c","java $JAVA_OPTS -jar /app/app.jar"]

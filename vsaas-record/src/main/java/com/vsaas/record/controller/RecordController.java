@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.vsaas.common.core.BusinessException;
 import com.vsaas.common.core.Result;
+import com.vsaas.common.security.RequireRole;
 import com.vsaas.common.tenant.TenantContext;
 import com.vsaas.record.entity.RecordFile;
 import com.vsaas.record.entity.RecordPlan;
@@ -38,6 +39,7 @@ public class RecordController {
         return Result.success(planMapper.selectList(q));
     }
 
+    @RequireRole({"TENANT_ADMIN", "OPERATOR"})
     @PostMapping("/plan")
     public Result<RecordPlan> createPlan(@RequestBody RecordPlan plan) {
         Long tenantId = requireTenant();
@@ -51,6 +53,7 @@ public class RecordController {
         return Result.success(plan);
     }
 
+    @RequireRole({"TENANT_ADMIN", "OPERATOR"})
     @DeleteMapping("/plan/{id}")
     public Result<Void> deletePlan(@PathVariable Long id) {
         Long tenantId = requireTenant();
@@ -98,14 +101,17 @@ public class RecordController {
             if (key.contains("/vsaas-record/")) {
                 key = key.substring(key.indexOf("/vsaas-record/") + "/vsaas-record/".length());
             }
-            if (!key.startsWith("http")) {
+            if (!key.startsWith("http") && isOwnKey(tenantId, key)) {
                 playUrl = storageService.presignGetUrl(key, 3600);
+            } else if (!key.startsWith("http")) {
+                playUrl = null; // 不属于本租户前缀的对象一律不签发
             }
         } catch (Exception ignored) {}
         data.put("playUrl", playUrl);
         return Result.success(data);
     }
 
+    @RequireRole(value = {"TENANT_ADMIN", "OPERATOR"}, allowInternal = true)
     @PostMapping("/file/report")
     public Result<RecordFile> reportFile(@RequestBody RecordFile file) {
         Long tenantId = requireTenant();
@@ -113,6 +119,9 @@ public class RecordController {
             throw new BusinessException(400, "channelId/startTime/endTime 不能为空");
         }
         file.setTenantId(tenantId);
+        if (file.getFilePath() != null && !file.getFilePath().isEmpty() && !isOwnKey(tenantId, file.getFilePath())) {
+            throw new BusinessException(400, "filePath 必须位于本租户存储前缀下");
+        }
         if (file.getFilePath() == null || file.getFilePath().isEmpty()) {
             String key = storageService.buildObjectKey(tenantId, file.getChannelId(), file.getStartTime(), 1);
             file.setFilePath(storageService.buildAccessUrl(key));
@@ -137,15 +146,29 @@ public class RecordController {
     @GetMapping("/storage/presign-get")
     public Result<String> presignGet(@RequestParam String objectKey,
                                      @RequestParam(defaultValue = "3600") int expireSeconds) {
-        requireTenant();
-        return Result.success(storageService.presignGetUrl(objectKey, expireSeconds));
+        Long tenantId = requireTenant();
+        requireOwnKey(tenantId, objectKey);
+        return Result.success(storageService.presignGetUrl(objectKey, Math.min(Math.max(expireSeconds, 30), 3600)));
     }
 
+    @RequireRole({"TENANT_ADMIN", "OPERATOR"})
     @GetMapping("/storage/presign-put")
     public Result<String> presignPut(@RequestParam String objectKey,
                                      @RequestParam(defaultValue = "3600") int expireSeconds) {
-        requireTenant();
-        return Result.success(storageService.presignPutUrl(objectKey, expireSeconds));
+        Long tenantId = requireTenant();
+        requireOwnKey(tenantId, objectKey);
+        return Result.success(storageService.presignPutUrl(objectKey, Math.min(Math.max(expireSeconds, 30), 3600)));
+    }
+
+    /** 对象键必须以 "{tenantId}/" 开头且不含路径穿越，防止租户读写他人录像 */
+    private static boolean isOwnKey(Long tenantId, String key) {
+        return key != null && key.startsWith(tenantId + "/") && !key.contains("..") && !key.contains("\\");
+    }
+
+    private static void requireOwnKey(Long tenantId, String key) {
+        if (!isOwnKey(tenantId, key)) {
+            throw new BusinessException(403, "无权访问该对象");
+        }
     }
 
     private Long requireTenant() {

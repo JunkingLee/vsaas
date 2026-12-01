@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.vsaas.common.core.BusinessException;
 import com.vsaas.common.core.Result;
+import com.vsaas.common.security.RequireRole;
 import com.vsaas.common.tenant.TenantContext;
 import com.vsaas.device.entity.DeviceChannel;
 import com.vsaas.device.entity.DeviceInfo;
@@ -49,6 +50,7 @@ public class DeviceController {
         return Result.success(deviceInfoMapper.selectPage(pageParam, wrapper));
     }
 
+    @RequireRole({"TENANT_ADMIN", "OPERATOR"})
     @PostMapping
     public Result<DeviceInfo> add(@RequestBody DeviceInfo device) {
         Long tenantId = requireTenant();
@@ -61,6 +63,7 @@ public class DeviceController {
         return Result.success(device);
     }
 
+    @RequireRole({"TENANT_ADMIN", "OPERATOR"})
     @PutMapping("/{id}")
     public Result<Void> update(@PathVariable Long id, @RequestBody DeviceInfo device) {
         Long tenantId = requireTenant();
@@ -75,6 +78,7 @@ public class DeviceController {
         return Result.success();
     }
 
+    @RequireRole({"TENANT_ADMIN", "OPERATOR"})
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         Long tenantId = requireTenant();
@@ -117,12 +121,13 @@ public class DeviceController {
         return Result.success(data);
     }
 
+    @RequireRole(value = {"TENANT_ADMIN", "OPERATOR"}, allowInternal = true)
     @PostMapping("/heartbeat")
     public Result<Void> heartbeat(@RequestBody HeartbeatRequest req) {
         if (req.getDeviceCode() == null) {
             throw new BusinessException(400, "deviceCode 不能为空");
         }
-        Long tenantId = req.getTenantId() != null ? req.getTenantId() : TenantContext.getTenantId();
+        Long tenantId = TenantContext.getTenantId(); // 租户只取自已认证身份，不信任请求体
         if (tenantId == null) {
             throw new BusinessException(401, "租户信息缺失");
         }

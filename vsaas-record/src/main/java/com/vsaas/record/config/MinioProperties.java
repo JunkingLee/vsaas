@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties(prefix = "vsaas.storage")
 public class MinioProperties {
     private String endpoint = "http://127.0.0.1:9000";
-    private String accessKey = "minioadmin";
-    private String secretKey = "minioadmin123";
+    private String accessKey;
+    private String secretKey;
     private String bucket = "vsaas-record";
 }

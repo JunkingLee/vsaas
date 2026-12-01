@@ -11,15 +11,23 @@ spring:
         fail-fast: false
 
 vsaas:
+  jwt:
+    secret: ${VSAAS_JWT_SECRET:}
+  token:
+    secret: ${VSAAS_TOKEN_SECRET:}
+  security:
+    internal-secret: ${VSAAS_INTERNAL_SECRET:}
+    platform-tenant-id: 1
+  cors:
+    allowed-origins: ${VSAAS_CORS_ORIGINS:}
+  hook:
+    secret: ${VSAAS_HOOK_SECRET:}
   srs:
     http-host: ${SRS_HTTP_HOST:http://127.0.0.1:8080}
     api-host: ${SRS_API_HOST:http://127.0.0.1:1985}
     app: live
     webrtc-enabled: true
-  jwt:
-    secret: ${VSAAS_JWT_SECRET:vsaas-jwt-secret-key-2026-please-change-it-to-very-long-string-at-least-32-bytes}
   play:
-    secret: ${VSAAS_PLAY_SECRET:vsaas-play-token-secret-change-me}
     expire-seconds: 3600
 
 logging:

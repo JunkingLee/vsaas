@@ -2,6 +2,7 @@ package com.vsaas.device.gb28181;
 
 import com.vsaas.common.core.BusinessException;
 import com.vsaas.common.core.Result;
+import com.vsaas.common.security.RequireRole;
 import com.vsaas.common.tenant.TenantContext;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -20,15 +21,18 @@ public class Gb28181Controller {
     private static final Map<String, Gb28181Device> REGISTRY = new ConcurrentHashMap<>();
     private static final Map<String, List<Map<String, Object>>> CATALOG = new ConcurrentHashMap<>();
 
+    @RequireRole(value = {"TENANT_ADMIN", "OPERATOR"}, allowInternal = true)
     @PostMapping("/register")
     public Result<Void> register(@RequestBody Gb28181Device device) {
-        Long tenantId = TenantContext.getTenantId();
-        if (tenantId == null && device.getTenantId() == null) {
-            throw new BusinessException(401, "租户信息缺失");
+        Long tenantId = requireTenant();
+        if (device.getDeviceId() == null || !device.getDeviceId().matches("[0-9A-Za-z_\\-]{4,64}")) {
+            throw new BusinessException(400, "deviceId 不合法");
         }
-        if (device.getTenantId() == null) {
-            device.setTenantId(tenantId);
+        Gb28181Device existing = REGISTRY.get(device.getDeviceId());
+        if (existing != null && !tenantId.equals(existing.getTenantId())) {
+            throw new BusinessException(409, "设备编号已被占用"); // 防止覆盖其他租户的注册信息
         }
+        device.setTenantId(tenantId); // 租户只取自已认证身份，忽略请求体
         device.setStatus(1);
         device.setRegisterTime(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
         device.setKeepaliveTime(device.getRegisterTime());
@@ -36,21 +40,21 @@ public class Gb28181Controller {
         return Result.success();
     }
 
+    @RequireRole(value = {"TENANT_ADMIN", "OPERATOR"}, allowInternal = true)
     @PostMapping("/keepalive")
     public Result<Void> keepalive(@RequestParam String deviceId) {
-        Gb28181Device d = REGISTRY.get(deviceId);
-        if (d == null) {
-            throw new BusinessException(404, "设备未注册");
-        }
+        Gb28181Device d = ownedDevice(deviceId);
         d.setKeepaliveTime(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
         d.setStatus(1);
         return Result.success();
     }
 
+    @RequireRole(value = {"TENANT_ADMIN", "OPERATOR"}, allowInternal = true)
     @PostMapping("/catalog")
     public Result<Void> catalog(@RequestParam String deviceId, @RequestBody List<Map<String, Object>> channels) {
-        if (!REGISTRY.containsKey(deviceId)) {
-            throw new BusinessException(404, "设备未注册");
+        ownedDevice(deviceId);
+        if (channels == null || channels.size() > 256) {
+            throw new BusinessException(400, "通道数量不合法");
         }
         CATALOG.put(deviceId, channels);
         return Result.success();
@@ -58,10 +62,10 @@ public class Gb28181Controller {
 
     @GetMapping("/devices")
     public Result<List<Gb28181Device>> listDevices() {
-        Long tenantId = TenantContext.getTenantId();
+        Long tenantId = requireTenant();
         List<Gb28181Device> list = new ArrayList<>();
         for (Gb28181Device d : REGISTRY.values()) {
-            if (tenantId == null || tenantId.equals(d.getTenantId())) {
+            if (tenantId.equals(d.getTenantId())) {
                 list.add(d);
             }
         }
@@ -70,9 +74,11 @@ public class Gb28181Controller {
 
     @GetMapping("/catalog/{deviceId}")
     public Result<List<Map<String, Object>>> getCatalog(@PathVariable String deviceId) {
+        ownedDevice(deviceId);
         return Result.success(CATALOG.getOrDefault(deviceId, Collections.emptyList()));
     }
 
+    @RequireRole({"TENANT_ADMIN", "OPERATOR"})
     @PostMapping("/invite")
     public Result<Map<String, String>> invite(@RequestBody InviteRequest req) {
         Long tenantId = TenantContext.getTenantId();
@@ -80,7 +86,7 @@ public class Gb28181Controller {
             throw new BusinessException(401, "租户信息缺失");
         }
         Gb28181Device d = REGISTRY.get(req.getDeviceId());
-        if (d == null || d.getStatus() != 1) {
+        if (d == null || !tenantId.equals(d.getTenantId()) || d.getStatus() != 1) {
             throw new BusinessException(400, "设备不在线或不存在");
         }
         String streamKey = "gb_" + tenantId + "_" + req.getDeviceId() + "_" + req.getChannelId();
@@ -91,9 +97,28 @@ public class Gb28181Controller {
         return Result.success(data);
     }
 
+    @RequireRole({"TENANT_ADMIN", "OPERATOR"})
     @PostMapping("/bye")
     public Result<Void> bye(@RequestParam String deviceId, @RequestParam String channelId) {
+        ownedDevice(deviceId);
         return Result.success();
+    }
+
+    private Long requireTenant() {
+        Long tenantId = TenantContext.getTenantId();
+        if (tenantId == null) {
+            throw new BusinessException(401, "租户信息缺失");
+        }
+        return tenantId;
+    }
+
+    /** 设备必须已注册且属于当前租户；不属于时同样返回 404，避免探测其他租户的设备编号 */
+    private Gb28181Device ownedDevice(String deviceId) {
+        Gb28181Device d = REGISTRY.get(deviceId);
+        if (d == null || !requireTenant().equals(d.getTenantId())) {
+            throw new BusinessException(404, "设备未注册");
+        }
+        return d;
     }
 
     @Data

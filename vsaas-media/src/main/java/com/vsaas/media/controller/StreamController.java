@@ -2,6 +2,7 @@ package com.vsaas.media.controller;
 
 import com.vsaas.common.core.BusinessException;
 import com.vsaas.common.core.Result;
+import com.vsaas.common.security.RequireRole;
 import com.vsaas.common.tenant.TenantContext;
 import com.vsaas.media.service.StreamService;
 import com.vsaas.common.security.PlayTokenService;
@@ -20,7 +21,7 @@ public class StreamController {
 
     @GetMapping("/play/{streamKey}")
     public Result<Map<String, String>> getPlayUrls(@PathVariable String streamKey) {
-        requireTenant();
+        requireOwnStream(requireTenant(), streamKey);
         return Result.success(playTokenService.appendToken(streamService.buildPlayUrls(streamKey), streamKey));
     }
 
@@ -33,20 +34,31 @@ public class StreamController {
         return Result.success(urls);
     }
 
+    @RequireRole({"TENANT_ADMIN", "OPERATOR"})
     @GetMapping("/publish/{streamKey}")
     public Result<String> getPublishUrl(@PathVariable String streamKey) {
-        requireTenant();
-        return Result.success(streamService.buildPublishUrl(streamKey));
+        requireOwnStream(requireTenant(), streamKey);
+        return Result.success(playTokenService.appendPublishToken(streamService.buildPublishUrl(streamKey), streamKey));
     }
 
+    @RequireRole({"TENANT_ADMIN", "OPERATOR"})
     @GetMapping("/publish/channel/{channelId}")
     public Result<Map<String, String>> getPublishByChannel(@PathVariable Long channelId) {
         Long tenantId = requireTenant();
         String streamKey = tenantId + "_" + channelId;
         return Result.success(Map.of(
                 "streamKey", streamKey,
-                "rtmp", streamService.buildPublishUrl(streamKey)
+                "rtmp", playTokenService.appendPublishToken(streamService.buildPublishUrl(streamKey), streamKey)
         ));
+    }
+
+    /** streamKey 必须带有本租户前缀（"{tenantId}_..." 或 "gb_{tenantId}_..."），否则可为任意租户的流签发令牌 */
+    private static void requireOwnStream(Long tenantId, String streamKey) {
+        boolean ok = streamKey != null && (streamKey.startsWith(tenantId + "_") || streamKey.startsWith("gb_" + tenantId + "_"))
+                && streamKey.matches("[A-Za-z0-9_\\-]+");
+        if (!ok) {
+            throw new BusinessException(403, "无权访问该流");
+        }
     }
 
     private Long requireTenant() {

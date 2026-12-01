@@ -14,7 +14,7 @@ services:
       - pg_data:/var/lib/postgresql/data
       - ../sql/01-schema-core.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
       - ../sql/02-schema-billing-rbac.sql:/docker-entrypoint-initdb.d/02-schema.sql:ro
-      - ../sql/seed-demo.sql:/docker-entrypoint-initdb.d/03-seed.sql:ro
+      - ../sql/03-schema-security.sql:/docker-entrypoint-initdb.d/03-security.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
       interval: 5s
@@ -89,7 +89,14 @@ services:
       DB_USER: ${DB_USER:-vsaas}
       DB_PASSWORD: ${DB_PASSWORD:-vsaas123}
       NACOS_ADDR: nacos:8848
-      VSAAS_JWT_SECRET: ${VSAAS_JWT_SECRET:-vsaas-jwt-secret-key-2026-please-change-it-to-very-long-string-at-least-32-bytes}
+      # ↓ 仅限本地开发的占位值；生产请使用 docker-compose.prod.yml + scripts/gen-env.sh
+      VSAAS_ENV: dev
+      VSAAS_JWT_SECRET: ${VSAAS_JWT_SECRET:-dev-only-jwt-secret-0123456789-abcdefghij-klmnopqrstuv}
+      VSAAS_TOKEN_SECRET: ${VSAAS_TOKEN_SECRET:-dev-only-token-secret-0123456789-abcdefghij-klmnop}
+      VSAAS_INTERNAL_SECRET: ${VSAAS_INTERNAL_SECRET:-dev-only-internal-secret-0123456789abcd}
+      VSAAS_HOOK_SECRET: ${VSAAS_HOOK_SECRET:-dev-hook-secret-change-me}
+      VSAAS_PAY_PROVIDER: mock
+      VSAAS_BOOTSTRAP_ADMIN_PASSWORD: ${VSAAS_BOOTSTRAP_ADMIN_PASSWORD:-DevAdmin2026x}
     ports:
       - "8001:8001"
     depends_on:
@@ -123,7 +130,6 @@ services:
       <<: *app-env
       SRS_HTTP_HOST: http://srs:8080
       SRS_API_HOST: http://srs:1985
-      VSAAS_PLAY_SECRET: ${VSAAS_PLAY_SECRET:-vsaas-play-token-secret-change-me}
     ports:
       - "8003:8003"
     depends_on:
