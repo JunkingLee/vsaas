@@ -1,0 +1,23 @@
+# gitleaks 配置：在默认规则集基础上做两处精确豁免。
+# 两处都不是真实凭据，而是"公开已知的占位/示例值"，但它们确实出现在仓库历史里，
+# 因此全历史扫描必须显式放行，否则 CI 无法通过。
+#
+# 1) APISIX 官方默认管理密钥（apisix 默认 config.yaml 里的示例值，任何人都能查到）。
+#    工作树已改为 ${{APISIX_ADMIN_KEY}} 注入；历史提交里的字面量无法在不重写历史的前提下删除。
+# 2) 单元测试里的固定假密钥（src/test/**）。测试夹具必须可复现，不能用随机值；
+#    生产代码、配置、脚本、文档仍按默认规则全量扫描。
+#
+# 真实凭据一律不得提交，也不得放进测试目录。
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "公开占位值与单元测试夹具"
+paths = [
+  '''(?i)/src/test/''',
+]
+regexes = [
+  '''edd1c9f034335f136f87ad84b625c8f1''',
+  '''vsaas-jwt-secret-key-2026-please-change-it-to-very-long-string-at-least-32-bytes''',
+]

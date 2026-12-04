@@ -1,8 +1,9 @@
 # syntax=docker/dockerfile:1
 FROM node:20-alpine AS build
 WORKDIR /web
-COPY frontend/package.json frontend/package-lock.json* ./
-RUN npm install
+COPY frontend/package.json frontend/package-lock.json ./
+# npm ci 严格按锁文件安装，避免构建产物随时间漂移
+RUN npm ci
 COPY frontend/ .
 ENV VITE_API_BASE=
 RUN npm run build

@@ -4,7 +4,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 echo "==> Maven package (JDK 21)"
-mvn -B clean package -DskipTests
+# 不跳过测试：发布包必须先通过单元测试（数据库集成测试由 VSAAS_IT_DB 门控）
+mvn -B clean package
 
 echo "==> Collect JARs -> release/jars"
 rm -rf release/jars && mkdir -p release/jars

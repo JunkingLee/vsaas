@@ -1,0 +1,8 @@
+# 默认所有者：仓库拥有者。安全与部署相关文件单独标注，便于评审时重点关注。
+*                       @JunkingLee
+/SECURITY.md            @JunkingLee
+/.gitleaks.toml         @JunkingLee
+/.github/               @JunkingLee
+/docker/                @JunkingLee
+/scripts/               @JunkingLee
+/vsaas-common/src/main/java/com/vsaas/common/security/   @JunkingLee

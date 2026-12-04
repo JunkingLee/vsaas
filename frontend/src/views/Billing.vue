@@ -22,7 +22,7 @@
     </section>
 
     <el-dialog v-model="genOpen" title="生成账单" width="380px">
-      <el-form label-position="top"><el-form-item label="账期"><el-date-picker v-model="month" type="month" value-format="YYYY-MM" :disabled-date="(d) => d > new Date()" style="width:100%" /></el-form-item></el-form>
+      <el-form label-position="top"><el-form-item label="账期"><el-date-picker v-model="month" type="month" value-format="YYYY-MM" :disabled-date="disabledUnfinishedMonth" style="width:100%" /></el-form-item></el-form>
       <template #footer><el-button @click="genOpen = false">取消</el-button><el-button type="primary" :disabled="!month" :loading="genBusy" @click="gen">生成</el-button></template>
     </el-dialog>
 
@@ -63,6 +63,12 @@ async function load() {
 }
 
 const genOpen = ref(false); const month = ref(''); const genBusy = ref(false)
+// 后端只允许生成已结束月份的账单（当月用量尚未发生完），这里同步禁用当月与未来月
+function disabledUnfinishedMonth(d) {
+  const now = new Date()
+  return d.getFullYear() > now.getFullYear()
+    || (d.getFullYear() === now.getFullYear() && d.getMonth() >= now.getMonth())
+}
 async function gen() {
   genBusy.value = true
   try { await generateBill(month.value); ElMessage.success('账单已生成'); genOpen.value = false; load() } finally { genBusy.value = false }

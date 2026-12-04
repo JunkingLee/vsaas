@@ -18,7 +18,8 @@ COPY vsaas-alarm/pom.xml vsaas-alarm/
 COPY vsaas-billing/pom.xml vsaas-billing/
 RUN mvn -B -q -DskipTests dependency:go-offline || true
 COPY . .
-RUN mvn -B -pl ${MODULE} -am -DskipTests package \
+# 不跳过测试：镜像里跑的就是要上线的代码。集成测试由 VSAAS_IT_DB 门控，构建时自动跳过。
+RUN mvn -B -pl ${MODULE} -am package \
  && JAR=$(ls ${MODULE}/target/*.jar | grep -v original | head -1) \
  && cp "$JAR" /src/app.jar
 
