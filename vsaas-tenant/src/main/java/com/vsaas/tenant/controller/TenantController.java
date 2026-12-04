@@ -11,6 +11,7 @@ import com.vsaas.tenant.entity.SysTenant;
 import com.vsaas.tenant.mapper.SysTenantMapper;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 
 /** 租户管理属于平台运营能力，类级别仅放行 PLATFORM_ADMIN；个别只读接口单独放开。 */
+@Slf4j
 @RestController
 @RequireRole("PLATFORM_ADMIN")
 @RequestMapping("/api/tenant")
@@ -54,7 +56,7 @@ public class TenantController {
         return Result.success(t);
     }
 
-    /** 一次性开通租户：租户记录 + 内置角色 + 首个租户管理员 */
+    /** 一次性开通租户：租户记录 + 套餐绑定 + 内置角色 + 首个租户管理员 */
     @PostMapping("/onboard")
     @Transactional
     public Result<SysTenant> onboard(@RequestBody OnboardRequest req) {
@@ -76,10 +78,13 @@ public class TenantController {
         t.setTenantCode(req.getTenantCode());
         t.setTenantName(req.getTenantName().trim());
         t.setStatus(1);
+        t.setPackageId(req.getPackageId());
         t.setExpireTime(req.getExpireTime());
         t.setCreatedAt(LocalDateTime.now());
         t.setUpdatedAt(LocalDateTime.now());
         tenantMapper.insert(t);
+
+        syncTenantPackage(t.getId(), req.getPackageId());
 
         String[][] roles = {{"TENANT_ADMIN", "租户管理员"}, {"OPERATOR", "操作员"}, {"VIEWER", "只读用户"}};
         for (String[] r : roles) {
@@ -97,6 +102,7 @@ public class TenantController {
     }
 
     @PutMapping("/{id}")
+    @Transactional
     public Result<Void> update(@PathVariable Long id, @RequestBody SysTenant tenant) {
         SysTenant exist = tenantMapper.selectById(id);
         if (exist == null) {
@@ -110,6 +116,12 @@ public class TenantController {
         upd.setExpireTime(tenant.getExpireTime());
         upd.setUpdatedAt(LocalDateTime.now());
         tenantMapper.updateById(upd);
+
+        // sys_tenant.package_id 只是展示字段；配额与计费读取的是 billing_tenant_package，
+        // 两边必须同步，否则改了套餐对配额/账单不生效。
+        if (tenant.getPackageId() != null && !tenant.getPackageId().equals(exist.getPackageId())) {
+            syncTenantPackage(id, tenant.getPackageId());
+        }
         return Result.success();
     }
 
@@ -129,12 +141,32 @@ public class TenantController {
         return Result.success();
     }
 
+    /** 结束旧套餐绑定并写入新的一条有效记录；packageId 为空表示不改动 */
+    private void syncTenantPackage(Long tenantId, Long packageId) {
+        if (packageId == null) {
+            return;
+        }
+        Integer exists = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM billing_package WHERE id = ?", Integer.class, packageId);
+        if (exists == null || exists == 0) {
+            throw new BusinessException(400, "套餐不存在: " + packageId);
+        }
+        LocalDateTime now = LocalDateTime.now();
+        jdbc.update("UPDATE billing_tenant_package SET status = 0, end_time = ? "
+                + "WHERE tenant_id = ? AND status = 1", now, tenantId);
+        jdbc.update("INSERT INTO billing_tenant_package (tenant_id, package_id, start_time, status) "
+                + "VALUES (?, ?, ?, 1)", tenantId, packageId, now);
+        log.info("租户套餐已变更 tenantId={} packageId={}", tenantId, packageId);
+    }
+
     @Data
     public static class OnboardRequest {
         private String tenantCode;
         private String tenantName;
         private String adminUsername;
         private String adminPassword;
+        /** 绑定的计费套餐；不填则该租户无有效套餐，配额走 vsaas.device.default-max-channels 兜底 */
+        private Long packageId;
         private LocalDateTime expireTime;
     }
 }

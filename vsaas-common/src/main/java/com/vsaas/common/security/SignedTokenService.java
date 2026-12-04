@@ -20,9 +20,7 @@ public class SignedTokenService {
     private final byte[] secret;
 
     public SignedTokenService(@Value("${vsaas.token.secret:}") String secret) {
-        if (secret == null || secret.getBytes(StandardCharsets.UTF_8).length < 32) {
-            throw new IllegalStateException("未配置 vsaas.token.secret（环境变量 VSAAS_TOKEN_SECRET，至少 32 字节），拒绝启动");
-        }
+        SecretGuard.require("vsaas.token.secret（环境变量 VSAAS_TOKEN_SECRET）", secret, 32);
         this.secret = secret.getBytes(StandardCharsets.UTF_8);
     }
 

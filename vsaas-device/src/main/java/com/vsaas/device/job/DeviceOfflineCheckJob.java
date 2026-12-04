@@ -10,7 +10,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
 import org.springframework.scheduling.annotation.Scheduled;
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import org.springframework.stereotype.Component;
@@ -33,7 +32,8 @@ public class DeviceOfflineCheckJob {
     private final DeviceChannelMapper channelMapper;
     private final EventPublisher eventPublisher;
     private final InternalAuth internalAuth;
-    private final RestTemplate restTemplate = new RestTemplate();
+    /** 由 com.vsaas.common.config.RestClientConfig 提供，带连接/读取超时 */
+    private final RestTemplate restTemplate;
 
     @Value("${vsaas.device.heartbeat-timeout-seconds:120}")
     private long heartbeatTimeoutSeconds;

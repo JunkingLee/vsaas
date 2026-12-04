@@ -20,8 +20,10 @@ vhost __defaultVhost__ {
         enabled     on;
         mount       [vhost]/[app]/[stream].flv;
     }
+    # HLS 分片(.ts)由 SRS 直接落盘，on_play 钩子只能拦住 .m3u8 拉取，无法保护分片本身。
+    # 因此生产默认关闭；确需 HLS 时请把 SRS_HLS_ENABLED 设为 on，并把 /live/ 限制在内网。
     hls {
-        enabled     on;
+        enabled     __HLS_ENABLED__;
         hls_path    ./objs/nginx/html;
         hls_fragment 2;
         hls_window   10;

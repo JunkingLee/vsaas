@@ -7,6 +7,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
+/**
+ * 进程内消费告警事件（未启用 RabbitMQ 时的默认路径）。
+ * 启用 RabbitMQ 后由 AlarmRabbitListener 接管，两者不会同时触发。
+ */
 @Slf4j
 @Component
 @RequiredArgsConstructor

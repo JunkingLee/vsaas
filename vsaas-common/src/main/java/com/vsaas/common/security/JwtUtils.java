@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.*;
 
 @Component
@@ -39,19 +40,28 @@ public class JwtUtils {
     }
 
     public String generateRefreshToken(Long userId, Long tenantId, int tokenVersion) {
+        return generateRefreshToken(userId, tenantId, tokenVersion, UUID.randomUUID().toString());
+    }
+
+    /** jti 由调用方生成并落库，刷新时用于轮换与重放检测 */
+    public String generateRefreshToken(Long userId, Long tenantId, int tokenVersion, String jti) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("typ", TYPE_REFRESH);
         claims.put("user_id", userId);
         claims.put("tenant_id", tenantId);
         claims.put("tv", tokenVersion);
-        return build(claims, userId, props.getRefreshExpireMs());
+        return build(claims, userId, props.getRefreshExpireMs(), jti);
     }
 
     private String build(Map<String, Object> claims, Long userId, long ttlMs) {
+        return build(claims, userId, ttlMs, UUID.randomUUID().toString());
+    }
+
+    private String build(Map<String, Object> claims, Long userId, long ttlMs, String jti) {
         long now = System.currentTimeMillis();
         return Jwts.builder()
                 .claims(claims)
-                .id(UUID.randomUUID().toString())
+                .id(jti)
                 .issuer(props.getIssuer())
                 .subject(String.valueOf(userId))
                 .issuedAt(new Date(now))
@@ -68,6 +78,18 @@ public class JwtUtils {
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
+    }
+
+    /**
+     * refresh token 轮换判定：令牌里的 jti 必须等于库里记录的最新 jti。
+     * 静态方法便于单元测试，不依赖 Spring 容器。
+     */
+    public static boolean refreshJtiMatches(String presented, String stored) {
+        if (presented == null || presented.isBlank() || stored == null || stored.isBlank()) {
+            return false;
+        }
+        return MessageDigest.isEqual(presented.getBytes(StandardCharsets.UTF_8),
+                stored.getBytes(StandardCharsets.UTF_8));
     }
 
     public AuthPrincipal toPrincipal(String accessToken) {

@@ -7,9 +7,12 @@ import com.vsaas.device.entity.DeviceInfo;
 import com.vsaas.device.mapper.DeviceChannelMapper;
 import com.vsaas.device.mapper.DeviceInfoMapper;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class QuotaService {
@@ -17,6 +20,13 @@ public class QuotaService {
     private final DeviceInfoMapper deviceInfoMapper;
     private final DeviceChannelMapper channelMapper;
     private final JdbcTemplate jdbcTemplate;
+
+    /** 租户尚未绑定套餐时使用的兜底路数。生产环境建议设为 0，由开通流程强制绑定套餐。 */
+    @Value("${vsaas.device.default-max-channels:100}")
+    private int defaultMaxChannels;
+
+    @Value("${vsaas.billing.overdue-days:15}")
+    private int overdueDays;
 
     public void checkCanAddDevice(Long tenantId) {
         checkNotInArrears(tenantId);
@@ -40,6 +50,10 @@ public class QuotaService {
         }
     }
 
+    /**
+     * 查询失败必须 fail-closed：原来的 catch-and-default 会在数据库抖动时
+     * 把任何租户都当成"配额充足"，等于配额与欠费管控整体失效。
+     */
     private int resolveMaxChannels(Long tenantId) {
         try {
             Integer max = jdbcTemplate.query(
@@ -52,10 +66,15 @@ public class QuotaService {
                     rs -> rs.next() ? rs.getInt(1) : null,
                     tenantId
             );
-            if (max != null && max > 0) return max;
-        } catch (Exception ignored) {
+            if (max != null && max > 0) {
+                return max;
+            }
+        } catch (Exception e) {
+            log.error("查询租户配额失败 tenantId={}", tenantId, e);
+            throw new BusinessException(503, "配额查询失败，请稍后重试");
         }
-        return 100;
+        log.warn("租户 {} 未绑定有效套餐，使用兜底路数 {}", tenantId, defaultMaxChannels);
+        return defaultMaxChannels;
     }
 
     private void checkNotInArrears(Long tenantId) {
@@ -64,17 +83,19 @@ public class QuotaService {
                     """
                     SELECT COUNT(*) FROM billing_bill
                     WHERE tenant_id = ? AND status = 0
-                      AND created_at < NOW() - INTERVAL '15 days'
+                      AND created_at < NOW() - (? || ' days')::interval
                     """,
                     rs -> rs.next() ? rs.getInt(1) : 0,
-                    tenantId
+                    tenantId, overdueDays
             );
             if (cnt != null && cnt > 0) {
                 throw new BusinessException(402, "账户存在逾期未付账单，请先结清后再新增设备/通道");
             }
         } catch (BusinessException e) {
             throw e;
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            log.error("查询租户欠费状态失败 tenantId={}", tenantId, e);
+            throw new BusinessException(503, "欠费状态查询失败，请稍后重试");
         }
     }
 }

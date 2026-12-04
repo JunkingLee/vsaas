@@ -43,3 +43,10 @@ vsaas:
 logging:
   level:
     com.vsaas: info
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

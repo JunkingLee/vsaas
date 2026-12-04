@@ -17,7 +17,8 @@ import java.util.Map;
 public class WvpClient {
 
     private final WvpProperties props;
-    private final RestTemplate restTemplate = new RestTemplate();
+    /** 由 com.vsaas.common.config.RestClientConfig 提供，带连接/读取超时 */
+    private final RestTemplate restTemplate;
 
     public boolean isEnabled() {
         return props.isEnabled();

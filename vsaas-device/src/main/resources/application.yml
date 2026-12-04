@@ -28,6 +28,8 @@ mybatis-plus:
       id-type: auto
 
 vsaas:
+  mq:
+    rabbit-enabled: ${VSAAS_MQ_RABBIT_ENABLED:false}
   jwt:
     secret: ${VSAAS_JWT_SECRET:}
   token:
@@ -45,6 +47,10 @@ vsaas:
   device:
     heartbeat-timeout-seconds: 120
     offline-check-interval-ms: 30000
+    # 租户未绑定有效套餐时的兜底路数（建议生产设为 0，由开通流程强制绑定套餐）
+    default-max-channels: ${VSAAS_DEFAULT_MAX_CHANNELS:100}
+    # 组织范围查询失败时 fail-closed；设为 false 会临时取消组织隔离，仅用于紧急回滚
+    org-scope-fail-closed: ${VSAAS_ORG_SCOPE_FAIL_CLOSED:true}
   alarm:
     report-url: ${ALARM_REPORT_URL:http://127.0.0.1:8006/api/alarm/report}
 
@@ -56,4 +62,4 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,prometheus

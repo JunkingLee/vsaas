@@ -88,11 +88,18 @@ public class AuthController {
                 || tv != Optional.ofNullable(user.getTokenVersion()).orElse(0)) {
             throw new BusinessException(401, "登录已失效，请重新登录");
         }
+        // refresh token 轮换：jti 必须等于库里记录的最新值。
+        // 旧令牌被再次使用说明可能已泄露，直接作废整个会话族，要求重新登录。
+        if (!JwtUtils.refreshJtiMatches(c.getId(), user.getRefreshJti())) {
+            log.warn("检测到 refresh token 重放，作废会话 userId={} tenantId={}", user.getId(), user.getTenantId());
+            bumpTokenVersion(user.getId());
+            throw new BusinessException(401, "登录已失效，请重新登录");
+        }
         requireActive(user);
         return Result.success(buildTokenData(user));
     }
 
-    /** 登出：自增 token_version，使该用户所有 refresh token 立即失效（access token 最长 30 分钟后自然过期） */
+    /** 登出：自增 token_version 并清空 refresh_jti，使该用户所有 refresh token 立即失效（access token 最长 30 分钟后自然过期） */
     @PostMapping("/logout")
     public Result<Void> logout() {
         bumpTokenVersion(TenantContext.getUserId());
@@ -125,6 +132,7 @@ public class AuthController {
                 .eq(SysUser::getId, user.getId())
                 .set(SysUser::getPassword, passwordEncoder.encode(req.getNewPassword()))
                 .setSql("token_version = COALESCE(token_version,0) + 1")
+                .set(SysUser::getRefreshJti, null)
                 .set(SysUser::getUpdatedAt, LocalDateTime.now()));
         return Result.success();
     }
@@ -168,8 +176,13 @@ public class AuthController {
         boolean platform = roles.remove(AuthPrincipal.ROLE_PLATFORM_ADMIN)
                 && user.getTenantId() == securityProps.getPlatformTenantId();
         String access = jwtUtils.generateAccessToken(user.getId(), user.getTenantId(), user.getUsername(), roles, platform);
+        // 每次签发都轮换 refresh token 的 jti 并落库，旧令牌随即失效
+        String jti = UUID.randomUUID().toString();
         String refresh = jwtUtils.generateRefreshToken(user.getId(), user.getTenantId(),
-                Optional.ofNullable(user.getTokenVersion()).orElse(0));
+                Optional.ofNullable(user.getTokenVersion()).orElse(0), jti);
+        jdbc.update("UPDATE sys_user SET refresh_jti = ?, updated_at = ? WHERE id = ?",
+                jti, LocalDateTime.now(), user.getId());
+        user.setRefreshJti(jti);
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("accessToken", access);
         data.put("token", access); // 兼容旧客户端
@@ -192,7 +205,8 @@ public class AuthController {
     }
 
     private void bumpTokenVersion(Long userId) {
-        jdbc.update("UPDATE sys_user SET token_version = COALESCE(token_version,0) + 1 WHERE id = ?", userId);
+        jdbc.update("UPDATE sys_user SET token_version = COALESCE(token_version,0) + 1, "
+                + "refresh_jti = NULL, updated_at = ? WHERE id = ?", LocalDateTime.now(), userId);
     }
 
     private String clientIp(HttpServletRequest req) {

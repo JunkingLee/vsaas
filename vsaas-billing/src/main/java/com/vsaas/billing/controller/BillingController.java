@@ -21,6 +21,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.YearMonth;
+import java.time.ZoneId;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -103,10 +105,12 @@ public class BillingController {
         return Result.success(bill);
     }
 
+    /** 租户自助出账：只允许生成已结束的月份，避免提前锁定尚未发生的用量 */
     @PostMapping("/bill/generate")
     public Result<BillingBill> generateBill(@RequestParam String billMonth) {
         Long tenantId = requireTenant();
         checkMonth(billMonth);
+        checkMonthEnded(billMonth);
         return Result.success(billingEngineService.generateMonthlyBill(tenantId, billMonth));
     }
 
@@ -147,6 +151,13 @@ public class BillingController {
     private static void checkMonth(String m) {
         if (m == null || !m.matches("\\d{4}-(0[1-9]|1[0-2])")) {
             throw new BusinessException(400, "billMonth 格式应为 yyyy-MM");
+        }
+    }
+
+    /** 静态方法便于单元测试；当前月与未来月一律拒绝 */
+    static void checkMonthEnded(String m) {
+        if (!YearMonth.parse(m).isBefore(YearMonth.now(ZoneId.systemDefault()))) {
+            throw new BusinessException(400, "只能生成已结束月份的账单；当前月请使用预览，确需补生成请联系平台管理员");
         }
     }
 

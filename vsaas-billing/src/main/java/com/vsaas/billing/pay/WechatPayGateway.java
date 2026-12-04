@@ -30,7 +30,8 @@ public class WechatPayGateway implements PaymentGateway {
     private final String notifyUrl;
     private final String baseUrl;
     private final ObjectMapper mapper = new ObjectMapper();
-    private final RestTemplate rest = new RestTemplate();
+    /** 由 com.vsaas.common.config.RestClientConfig 提供，带连接/读取超时 */
+    private final RestTemplate rest;
 
     public WechatPayGateway(@Value("${vsaas.pay.wechat.app-id:}") String appId,
                             @Value("${vsaas.pay.wechat.mch-id:}") String mchId,
@@ -39,7 +40,8 @@ public class WechatPayGateway implements PaymentGateway {
                             @Value("${vsaas.pay.wechat.public-key:}") String wechatPublicKey,
                             @Value("${vsaas.pay.wechat.api-v3-key:}") String apiV3Key,
                             @Value("${vsaas.pay.wechat.notify-url:}") String notifyUrl,
-                            @Value("${vsaas.pay.wechat.base-url:https://api.mch.weixin.qq.com}") String baseUrl) {
+                            @Value("${vsaas.pay.wechat.base-url:https://api.mch.weixin.qq.com}") String baseUrl,
+                            RestTemplate rest) {
         if (appId.isBlank() || mchId.isBlank() || serialNo.isBlank() || merchantPrivateKey.isBlank()
                 || wechatPublicKey.isBlank() || apiV3Key.length() != 32 || notifyUrl.isBlank()) {
             throw new IllegalStateException("微信支付配置不完整（app-id/mch-id/serial-no/private-key/public-key/32位api-v3-key/notify-url），拒绝启动");
@@ -55,6 +57,7 @@ public class WechatPayGateway implements PaymentGateway {
         this.apiV3Key = apiV3Key;
         this.notifyUrl = notifyUrl;
         this.baseUrl = baseUrl;
+        this.rest = rest;
     }
 
     @Override

@@ -60,11 +60,12 @@ services:
     networks: [internal]
     environment:
       HOOK_SECRET: ${VSAAS_HOOK_SECRET:?set VSAAS_HOOK_SECRET}
+      HLS_ENABLED: ${SRS_HLS_ENABLED:-off}
     volumes:
       - ./srs/srs.conf.template:/tmp/srs.conf.template:ro
       - srs_data:/usr/local/srs/objs/nginx/html
     entrypoint: ["/bin/sh", "-c"]
-    command: ["sed \"s/__HOOK_SECRET__/$$HOOK_SECRET/g\" /tmp/srs.conf.template > /usr/local/srs/conf/vsaas.conf && exec ./objs/srs -c conf/vsaas.conf"]
+    command: ["sed -e \"s/__HOOK_SECRET__/$$HOOK_SECRET/g\" -e \"s/__HLS_ENABLED__/$$HLS_ENABLED/g\" /tmp/srs.conf.template > /usr/local/srs/conf/vsaas.conf && exec ./objs/srs -c conf/vsaas.conf"]
     ports:
       - "1935:1935"   # RTMP 推流（需携带平台签发的令牌，由 on_publish 校验）
 

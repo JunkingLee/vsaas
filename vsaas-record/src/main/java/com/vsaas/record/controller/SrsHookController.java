@@ -35,7 +35,8 @@ public class SrsHookController {
     private final EventPublisher eventPublisher;
     private final InternalAuth internalAuth;
     private final PlayTokenService playTokenService;
-    private final RestTemplate restTemplate = new RestTemplate();
+    /** 由 com.vsaas.common.config.RestClientConfig 提供，带连接/读取超时 */
+    private final RestTemplate restTemplate;
 
     /** 允许免令牌推流的来源 IP（如自建 WVP/ZLM 媒体节点），逗号分隔 */
     @Value("${vsaas.hook.publish-trusted-ips:}")
