@@ -23,7 +23,7 @@ RUN mvn -B -pl ${MODULE} -am package \
  && JAR=$(ls ${MODULE}/target/*.jar | grep -v original | head -1) \
  && cp "$JAR" /src/app.jar
 
-FROM eclipse-temurin:21-jre-jammy
+FROM eclipse-temurin:25-jre-jammy
 WORKDIR /app
 ENV JAVA_OPTS="-Xms256m -Xmx512m -XX:+UseG1GC"
 RUN groupadd -r vsaas && useradd -r -g vsaas -d /app vsaas
