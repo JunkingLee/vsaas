@@ -1,6 +1,7 @@
 package com.vsaas.user.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
@@ -16,6 +17,8 @@ public class SysMenu {
     private String component;
     private String perms;
     private Integer menuType;
+    /** 表列名是 sort，不是 sort_order，必须显式映射，否则运行期 SQL 报错 */
+    @TableField("sort")
     private Integer sortOrder;
     private Integer status;
 }

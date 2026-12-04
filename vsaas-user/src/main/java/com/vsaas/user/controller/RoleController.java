@@ -56,7 +56,7 @@ public class RoleController {
         if (role.getRoleCode() != null) checkRoleCode(role.getRoleCode());
         SysRole exist = roleMapper.selectById(id);
         if (exist == null || !exist.getTenantId().equals(tenantId)) {
-            throw new BusinessException(404, "觙色不存在");
+            throw new BusinessException(404, "角色不存在");
         }
         role.setId(id);
         role.setTenantId(tenantId);
@@ -70,7 +70,7 @@ public class RoleController {
         Long tenantId = requireTenant();
         SysRole exist = roleMapper.selectById(id);
         if (exist == null || !exist.getTenantId().equals(tenantId)) {
-            throw new BusinessException(404, "觙色不存在");
+            throw new BusinessException(404, "角色不存在");
         }
         roleMapper.deleteById(id);
         roleMenuMapper.delete(new LambdaQueryWrapper<SysRoleMenu>().eq(SysRoleMenu::getRoleId, id));
@@ -93,7 +93,7 @@ public class RoleController {
         Long tenantId = requireTenant();
         SysRole exist = roleMapper.selectById(id);
         if (exist == null || !exist.getTenantId().equals(tenantId)) {
-            throw new BusinessException(404, "觙色不存在");
+            throw new BusinessException(404, "角色不存在");
         }
         roleMenuMapper.delete(new LambdaQueryWrapper<SysRoleMenu>().eq(SysRoleMenu::getRoleId, id));
         if (menuIds != null) {

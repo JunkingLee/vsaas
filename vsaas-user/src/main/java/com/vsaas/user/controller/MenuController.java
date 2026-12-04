@@ -22,7 +22,7 @@ public class MenuController {
         List<SysMenu> list = menuMapper.selectList(
                 new LambdaQueryWrapper<SysMenu>()
                         .eq(SysMenu::getStatus, 1)
-                        .orderByAsc(SysMenu::getSort));
+                        .orderByAsc(SysMenu::getSortOrder));
         return Result.success(list);
     }
 

@@ -76,7 +76,7 @@ CREATE TABLE IF NOT EXISTS sys_role_menu (
 INSERT INTO sys_menu (id, parent_id, menu_name, path, perms, menu_type, sort) VALUES
 (1, 0, '系统管理', '/system', NULL, 1, 1),
 (2, 1, '用户管理', '/system/user', 'user:list', 2, 1),
-(3, 1, '觙色管理', '/system/role', 'role:list', 2, 2),
+(3, 1, '角色管理', '/system/role', 'role:list', 2, 2),
 (4, 0, '设备管理', '/device', 'device:list', 1, 2),
 (5, 0, '录像管理', '/record', 'record:list', 1, 3),
 (6, 0, '告警中心', '/alarm', 'alarm:list', 1, 4),

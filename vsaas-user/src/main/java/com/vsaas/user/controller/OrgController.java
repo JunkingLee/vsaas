@@ -27,7 +27,7 @@ public class OrgController {
                 new LambdaQueryWrapper<SysOrg>()
                         .eq(SysOrg::getTenantId, tenantId)
                         .eq(SysOrg::getStatus, 1)
-                        .orderByAsc(SysOrg::getSort)
+                        .orderByAsc(SysOrg::getSortOrder)
                         .orderByAsc(SysOrg::getId)));
     }
 
