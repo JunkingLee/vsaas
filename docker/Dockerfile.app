@@ -2,7 +2,7 @@
 # docker build -f docker/Dockerfile.app --build-arg MODULE=vsaas-auth -t vsaas-auth:1.0 .
 ARG MODULE=vsaas-auth
 
-FROM maven:3.9.9-eclipse-temurin-21 AS build
+FROM maven:3.10.0-eclipse-temurin-27 AS build
 ARG MODULE
 WORKDIR /src
 COPY pom.xml .
