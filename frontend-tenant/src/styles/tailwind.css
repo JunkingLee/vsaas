@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background: var(--light-surface);
+    color: var(--light-on-surface);
+  }
+}
+
+/* 技术参数（延迟、在线率、容量、时间戳）数字等宽对齐 */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

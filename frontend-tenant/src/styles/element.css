@@ -1,0 +1,75 @@
+/* Element Plus 主题覆盖 —— 对齐 docs/design 设计系统 */
+:root {
+  --el-color-primary: var(--light-primary);
+  --el-color-primary-light-3: #2E7BD0;
+  --el-color-primary-light-5: #5C98DD;
+  --el-color-primary-light-7: #8DB6E8;
+  --el-color-primary-light-8: #AECDF0;
+  --el-color-primary-light-9: var(--light-secondary-container);
+  --el-color-primary-dark-2: #004B9C;
+
+  --el-color-success: var(--success);
+  --el-color-warning: var(--warning);
+  --el-color-danger: var(--light-error);
+  --el-color-error: var(--light-error);
+
+  --el-bg-color: var(--light-surface-container-lowest);
+  --el-bg-color-page: var(--light-surface);
+  --el-text-color-primary: var(--light-on-surface);
+  --el-text-color-regular: var(--light-on-surface-variant);
+  --el-text-color-secondary: var(--light-outline);
+  --el-border-color: var(--light-outline-variant);
+  --el-border-color-light: var(--light-surface-container);
+  --el-border-color-lighter: var(--light-surface-container-low);
+
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 6px;
+  --el-border-radius-round: 9999px;
+
+  --el-font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --el-font-size-base: 13px;
+  --el-box-shadow-light: var(--shadow-card);
+}
+
+/* 表格：细分割线、无粗边框 */
+.el-table {
+  --el-table-border-color: var(--light-surface-container);
+  --el-table-header-bg-color: var(--light-surface-container-low);
+  --el-table-header-text-color: var(--light-on-surface-variant);
+  --el-table-tr-bg-color: var(--light-surface-container-lowest);
+  --el-table-row-hover-bg-color: var(--light-surface-container-low);
+  font-size: 13px;
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600;
+}
+
+/* 输入框：10px 圆角 + 细边框 */
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--light-outline-variant) inset;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 2px var(--light-secondary) inset;
+}
+
+/* 弹窗与下拉：16px 圆角 + 柔和投影 */
+.el-dialog {
+  border-radius: 16px;
+}
+
+.el-popper.is-light {
+  border-radius: 10px;
+  border-color: var(--light-outline-variant);
+  box-shadow: 0 4px 16px rgba(26, 28, 27, 0.08);
+}
+
+/* 分页：激活态用系统蓝 */
+.el-pagination.is-background .el-pager li.is-active {
+  background-color: var(--light-primary);
+}
