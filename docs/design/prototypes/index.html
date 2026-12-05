@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vSaaS 设计原型索引</title>
+  <style>
+    :root {
+      --bg: #F5F5F7;
+      --card: #FFFFFF;
+      --text: #1D1D1F;
+      --muted: #515154;
+      --outline: #6E6E73;
+      --line: #D2D2D7;
+      --primary: #005EC4;
+      --primary-wash: #E5F1FF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 22px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header { margin-bottom: 32px; }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.25px; }
+    header p { margin: 0; color: var(--muted); }
+    .note {
+      margin: 20px 0 0;
+      padding: 12px 16px;
+      background: #FFF0E0;
+      border: 1px solid #F3D9BC;
+      border-radius: 10px;
+      color: #662E00;
+      font-size: 13px;
+      line-height: 20px;
+    }
+    section { margin-top: 36px; }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 600;
+      letter-spacing: -0.15px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    h2 span { font-size: 13px; font-weight: 500; color: var(--outline); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    a.card {
+      display: block;
+      padding: 14px 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(26, 28, 27, 0.04);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 100ms ease-out, box-shadow 100ms ease-out;
+    }
+    a.card:hover { border-color: var(--primary); box-shadow: 0 1px 3px rgba(0, 94, 196, 0.12); }
+    a.card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .no { font-size: 11px; font-weight: 500; letter-spacing: 0.2px; color: var(--outline); }
+    .title { margin-top: 4px; font-size: 14px; font-weight: 600; line-height: 20px; }
+    .file {
+      margin-top: 6px;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    footer { margin-top: 48px; color: var(--outline); font-size: 13px; }
+    footer a { color: var(--primary); }
+    @media (prefers-reduced-motion: reduce) { a.card { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>vSaaS 设计原型索引</h1>
+      <p>27 个 Stitch 导出的静态原型，按端分组。设计系统定义见 <a href="../vsaas_design_system.md">vsaas_design_system.md</a>。</p>
+      <p class="note">原型依赖 Tailwind CDN、Google Fonts、Material Symbols 与外链示例图片，需要外网才能正常显示；本索引页不依赖外网。</p>
+    </header>
+
+    <section>
+      <h2>租户控制台 <span>frontend-tenant · 10 个</span></h2>
+      <div class="grid">
+        <a class="card" href="tenant/01-login.html"><div class="no">01</div><div class="title">登录与工作区入口</div><div class="file">tenant/01-login.html</div></a>
+        <a class="card" href="tenant/02-register-subscribe.html"><div class="no">02</div><div class="title">企业自助注册与订阅开通</div><div class="file">tenant/02-register-subscribe.html</div></a>
+        <a class="card" href="tenant/03-forgot-password.html"><div class="no">03</div><div class="title">找回与重置密码</div><div class="file">tenant/03-forgot-password.html</div></a>
+        <a class="card" href="tenant/04-device-overview.html"><div class="no">04</div><div class="title">设备与监控总览</div><div class="file">tenant/04-device-overview.html</div></a>
+        <a class="card" href="tenant/05-live-ptz.html"><div class="no">05</div><div class="title">单路高清预览与云台控制</div><div class="file">tenant/05-live-ptz.html</div></a>
+        <a class="card" href="tenant/06-playback.html"><div class="no">06</div><div class="title">录像回放中心</div><div class="file">tenant/06-playback.html</div></a>
+        <a class="card" href="tenant/07-alarms.html"><div class="no">07</div><div class="title">异常告警中心</div><div class="file">tenant/07-alarms.html</div></a>
+        <a class="card" href="tenant/08-billing-quota.html"><div class="no">08</div><div class="title">计费与套餐配额</div><div class="file">tenant/08-billing-quota.html</div></a>
+        <a class="card" href="tenant/09-stores-team.html"><div class="no">09</div><div class="title">门店与团队权限</div><div class="file">tenant/09-stores-team.html</div></a>
+        <a class="card" href="tenant/10-settings-security.html"><div class="no">10</div><div class="title">系统设置与安全</div><div class="file">tenant/10-settings-security.html</div></a>
+      </div>
+    </section>
+
+    <section>
+      <h2>运维台 <span>frontend-ops · 5 个</span></h2>
+      <div class="grid">
+        <a class="card" href="ops/01-login.html"><div class="no">01</div><div class="title">平台运维安全登录</div><div class="file">ops/01-login.html</div></a>
+        <a class="card" href="ops/02-dashboard.html"><div class="no">02</div><div class="title">平台总览与集群监控</div><div class="file">ops/02-dashboard.html</div></a>
+        <a class="card" href="ops/03-tenants-quota.html"><div class="no">03</div><div class="title">全局租户与配额管理</div><div class="file">ops/03-tenants-quota.html</div></a>
+        <a class="card" href="ops/04-audit-security.html"><div class="no">04</div><div class="title">平台审计与安全日志</div><div class="file">ops/04-audit-security.html</div></a>
+        <a class="card" href="ops/05-packages-billing.html"><div class="no">05</div><div class="title">套餐与计费策略</div><div class="file">ops/05-packages-billing.html</div></a>
+      </div>
+    </section>
+
+    <section>
+      <h2>移动端 <span>uni-app · 8 个</span></h2>
+      <div class="grid">
+        <a class="card" href="mobile/01-workbench.html"><div class="no">01</div><div class="title">工作台</div><div class="file">mobile/01-workbench.html</div></a>
+        <a class="card" href="mobile/02-device-list.html"><div class="no">02</div><div class="title">设备列表</div><div class="file">mobile/02-device-list.html</div></a>
+        <a class="card" href="mobile/03-live.html"><div class="no">03</div><div class="title">实时预览</div><div class="file">mobile/03-live.html</div></a>
+        <a class="card" href="mobile/04-playback.html"><div class="no">04</div><div class="title">录像回放</div><div class="file">mobile/04-playback.html</div></a>
+        <a class="card" href="mobile/05-alarms.html"><div class="no">05</div><div class="title">告警列表</div><div class="file">mobile/05-alarms.html</div></a>
+        <a class="card" href="mobile/06-mine.html"><div class="no">06</div><div class="title">我的</div><div class="file">mobile/06-mine.html</div></a>
+        <a class="card" href="mobile/07-login.html"><div class="no">07</div><div class="title">登录</div><div class="file">mobile/07-login.html</div></a>
+        <a class="card" href="mobile/08-register-subscribe.html"><div class="no">08</div><div class="title">企业注册与开通</div><div class="file">mobile/08-register-subscribe.html</div></a>
+      </div>
+    </section>
+
+    <section>
+      <h2>官网 <span>待新建工程 · 4 个</span></h2>
+      <div class="grid">
+        <a class="card" href="website/01-home.html"><div class="no">01</div><div class="title">首页</div><div class="file">website/01-home.html</div></a>
+        <a class="card" href="website/02-solutions.html"><div class="no">02</div><div class="title">行业解决方案</div><div class="file">website/02-solutions.html</div></a>
+        <a class="card" href="website/03-pricing.html"><div class="no">03</div><div class="title">价格与功能对比</div><div class="file">website/03-pricing.html</div></a>
+        <a class="card" href="website/04-architecture-security.html"><div class="no">04</div><div class="title">技术架构与安全</div><div class="file">website/04-architecture-security.html</div></a>
+      </div>
+    </section>
+
+    <footer>
+      原型为视觉参考，非可上线代码。说明见 <a href="../README.md">docs/design/README.md</a>。
+    </footer>
+  </div>
+</body>
+</html>

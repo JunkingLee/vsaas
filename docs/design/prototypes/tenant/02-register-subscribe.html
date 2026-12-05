@@ -1,0 +1,503 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企业自助注册与订阅开通 — vSaaS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1E7E34',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F5E8',
+        'on-success-container': '#0F5123',
+        'warning': '#9F4800',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0E0',
+        'on-warning-container': '#662E00',
+        'light-primary': '#005EC4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0071E3',
+        'light-on-primary-container': '#F7FBFF',
+        'light-secondary': '#005EC4',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5F1FF',
+        'light-on-secondary-container': '#003B7D',
+        'light-tertiary': '#5E5CE6',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECEBFF',
+        'light-on-tertiary-container': '#2C2A8A',
+        'light-error': '#C41222',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFE5E7',
+        'light-on-error-container': '#8B000E',
+        'light-background': '#F5F5F7',
+        'light-on-background': '#1D1D1F',
+        'light-surface': '#F5F5F7',
+        'light-surface-dim': '#E5E5EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F2F7',
+        'light-surface-container': '#E5E5EA',
+        'light-surface-container-high': '#D1D1D6',
+        'light-surface-container-highest': '#C7C7CC',
+        'light-on-surface': '#1D1D1F',
+        'light-surface-variant': '#E5F1FF',
+        'light-on-surface-variant': '#515154',
+        'light-outline': '#6E6E73',
+        'light-outline-variant': '#D2D2D7',
+        'light-inverse-surface': '#1D1D1F',
+        'light-inverse-on-surface': '#F5F5F7',
+        'light-inverse-primary': '#66A9FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#66A9FF',
+        'dark-on-primary': '#002B5C',
+        'dark-primary-container': '#0A84FF',
+        'dark-on-primary-container': '#1F1F1F',
+        'dark-secondary': '#66A9FF',
+        'dark-on-secondary': '#002B5C',
+        'dark-secondary-container': '#0A84FF',
+        'dark-on-secondary-container': '#1F1F1F',
+        'dark-tertiary': '#9D9BFF',
+        'dark-on-tertiary': '#1E1C66',
+        'dark-tertiary-container': '#5E5CE6',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FF6961',
+        'dark-on-error': '#5C0009',
+        'dark-error-container': '#8B000E',
+        'dark-on-error-container': '#FFE5E7',
+        'dark-background': '#1C1C1E',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#1C1C1E',
+        'dark-surface-dim': '#141416',
+        'dark-surface-bright': '#2C2C2E',
+        'dark-surface-container-lowest': '#141416',
+        'dark-surface-container-low': '#2C2C2E',
+        'dark-surface-container': '#3A3A3C',
+        'dark-surface-container-high': '#48484A',
+        'dark-surface-container-highest': '#636366',
+        'dark-on-surface': '#F5F5F7',
+        'dark-surface-variant': '#2C2C2E',
+        'dark-on-surface-variant': '#AEAEB2',
+        'dark-outline': '#8E8E93',
+        'dark-outline-variant': '#3A3A3C',
+        'dark-inverse-surface': '#F5F5F7',
+        'dark-inverse-on-surface': '#1D1D1F',
+        'dark-inverse-primary': '#005EC4',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Clean Onboarding Top Bar -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">nest_cam_wired_stand</span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">vSaaS</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">企业自助开通工作台</span>
+        </div>
+      </div>
+
+      <a href="#login" class="font-label text-label-lg text-light-secondary hover:underline">
+        <span data-design-text-token="label-lg">已有租户账号？直接登录</span>
+      </a>
+    </header>
+
+    <!-- Centered Onboarding Container -->
+    <main class="flex-1 px-6 py-8 flex flex-col items-center justify-start gap-6">
+
+      <!-- 3-Step Indicator -->
+      <nav aria-label="开通步骤" class="w-full max-w-4xl grid grid-cols-3 gap-3">
+        <button type="button" data-step="1" class="step-tab flex items-center gap-3 p-3.5 rounded-md bg-light-surface-container-lowest border border-light-primary shadow-sm text-left">
+          <span class="step-num w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-mono text-mono-md tabular-nums shrink-0">1</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">注册企业账号</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">创建租户编码与管理员</span>
+          </div>
+        </button>
+
+        <button type="button" data-step="2" class="step-tab flex items-center gap-3 p-3.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-left">
+          <span class="step-num w-7 h-7 rounded-full bg-light-surface-container text-light-on-surface-variant flex items-center justify-center font-mono text-mono-md tabular-nums shrink-0">2</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">选择订阅套餐</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">7 天免费试用或正式购买</span>
+          </div>
+        </button>
+
+        <button type="button" data-step="3" class="step-tab flex items-center gap-3 p-3.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-left">
+          <span class="step-num w-7 h-7 rounded-full bg-light-surface-container text-light-on-surface-variant flex items-center justify-center font-mono text-mono-md tabular-nums shrink-0">3</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">支付与初始化</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">自动分配存储桶与密钥</span>
+          </div>
+        </button>
+      </nav>
+
+      <!-- Step 1: Enterprise Registration -->
+      <section id="panel-step-1" class="step-panel w-full max-w-4xl bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-8 shadow-sm grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <div class="lg:col-span-3 flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">创建您的企业视频云工作区</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">无需等待人工审核，注册后即可分配独立租户编码并接入门店摄像机。</p>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="org-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">企业 / 连锁品牌名称</label>
+              <input id="org-name" type="text" value="青柠鲜茶连锁集团" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:ring-2 focus:ring-light-secondary">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="admin-phone" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">管理员手机号</label>
+                <input id="admin-phone" type="tel" value="139 6812 4092" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-light-on-surface tabular-nums focus:ring-2 focus:ring-light-secondary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="sms-code" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">短信验证码</label>
+                <div class="flex items-center gap-2">
+                  <input id="sms-code" type="text" value="628491" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-light-on-surface tabular-nums focus:ring-2 focus:ring-light-secondary">
+                  <button id="send-sms-btn" type="button" class="px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container shrink-0">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">获取验证码</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="admin-pass" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">设置登录密码</label>
+              <input id="admin-pass" type="password" value="••••••••••••" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:ring-2 focus:ring-light-secondary">
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end pt-2">
+            <button id="to-step-2-btn" type="button" class="px-6 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">下一步：选择订阅套餐</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-2 p-5 rounded-md bg-light-surface-container-low flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">自动预分配资源</span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">系统将为您自动初始化</h2>
+            <ul class="flex flex-col gap-2 font-body text-body-md text-light-on-surface-variant">
+              <li>• 专属租户编码：<span class="font-mono text-mono-md text-light-on-surface tabular-nums">TEN-2048</span></li>
+              <li>• 独立 MinIO 云端录像存储桶</li>
+              <li>• GB28181 信令域与接入鉴权密钥</li>
+              <li>• Web 控制台 + 微信小程序双端权限</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded bg-light-surface-container-lowest border border-light-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">新企业首次注册支持 7 天免费体验 8 路通道</span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Step 2: Select Subscription Plan -->
+      <section id="panel-step-2" class="step-panel hidden w-full max-w-4xl bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-8 shadow-sm flex-col gap-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">选择适合门店规模的订阅套餐</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">支持按摄像机路数弹性增减，开通后随时可在控制台升级。</p>
+          </div>
+
+          <div class="flex items-center gap-3 p-2.5 rounded bg-light-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">接入路数：</span>
+            <button id="ch-minus" type="button" aria-label="减少路数" class="w-7 h-7 rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center">-</button>
+            <span id="ch-count" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums w-10 text-center">16 路</span>
+            <button id="ch-plus" type="button" aria-label="增加路数" class="w-7 h-7 rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center">+</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button type="button" data-plan="7天免费试用" data-price="0" class="plan-card text-left p-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">7 天免费试用</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">¥0</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">含 8 路通道 · 7 天云端回放 · 快速验证 GB28181 接入。</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">点击选择</span>
+          </button>
+
+          <button type="button" data-plan="连锁专业版 (15天云存)" data-price="89" class="plan-card text-left p-5 rounded-md border-2 border-light-primary bg-light-surface-variant/40 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">连锁专业版</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary">推荐</span>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">¥89</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">/ 路 / 月</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">15 天循环录像 · 人形移动告警 · 小程序多端实时巡检。</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">当前已选</span>
+          </button>
+
+          <button type="button" data-plan="企业旗舰版 (30天云存)" data-price="139" class="plan-card text-left p-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">企业旗舰版</span>
+              <div class="flex items-baseline gap-1">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">¥139</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">/ 路 / 月</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">30 天异地冗余存储 · 独立 SRS 边缘带宽保障 · 全量审计。</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">点击选择</span>
+          </button>
+        </div>
+
+        <footer class="flex items-center justify-between pt-4 border-t border-light-outline-variant">
+          <div class="flex items-baseline gap-2">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">首月预估费用：</span>
+            <span id="step2-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">¥1,424 / 月</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button id="back-step-1-btn" type="button" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">上一步</span>
+            </button>
+            <button id="to-step-3-btn" type="button" class="px-6 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">下一步：确认支付</span>
+            </button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Step 3: Payment & Provisioning -->
+      <section id="panel-step-3" class="step-panel hidden w-full max-w-4xl bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-8 shadow-sm flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">确认订单并开通工作区</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">支付完成后系统将秒级自动创建企业工作区并下发接入密钥。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-5 rounded-md bg-light-surface-container-low flex flex-col gap-3">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">订阅订单摘要</h2>
+            <div class="flex justify-between text-body-md font-body">
+              <span class="text-light-on-surface-variant">企业名称</span>
+              <span id="summary-org" class="text-light-on-surface">青柠鲜茶连锁集团</span>
+            </div>
+            <div class="flex justify-between text-body-md font-body">
+              <span class="text-light-on-surface-variant">租户编码</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">TEN-2048</span>
+            </div>
+            <div class="flex justify-between text-body-md font-body">
+              <span class="text-light-on-surface-variant">所选套餐</span>
+              <span id="summary-plan" class="text-light-on-surface">连锁专业版 (15天云存) × 16 路</span>
+            </div>
+            <div class="pt-3 border-t border-light-outline-variant flex justify-between items-baseline">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">应付金额</span>
+              <span id="summary-amount" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">¥1,424.00</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">选择支付方式</h2>
+            <label class="p-3.5 rounded-md border-2 border-light-primary bg-light-surface-variant/30 flex items-center justify-between cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">微信支付 (即时到账)</span>
+              <input type="radio" name="pay" checked class="text-light-primary focus:ring-light-secondary">
+            </label>
+            <label class="p-3.5 rounded-md border border-light-outline-variant flex items-center justify-between cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">支付宝企业付款</span>
+              <input type="radio" name="pay" class="text-light-primary focus:ring-light-secondary">
+            </label>
+            <label class="p-3.5 rounded-md border border-light-outline-variant flex items-center justify-between cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">对公银行转账 (开具专票)</span>
+              <input type="radio" name="pay" class="text-light-primary focus:ring-light-secondary">
+            </label>
+          </div>
+        </div>
+
+        <footer class="flex items-center justify-between pt-4 border-t border-light-outline-variant">
+          <button id="back-step-2-btn" type="button" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">返回修改套餐</span>
+          </button>
+          <button id="finish-onboard-btn" type="button" class="px-6 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">立即支付并开通工作区</span>
+          </button>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="onboard-toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-4 py-2.5 rounded bg-light-inverse-surface text-light-inverse-on-surface shadow-lg">
+    <span class="material-symbols-outlined text-title-lg text-light-inverse-primary" aria-hidden="true">check_circle</span>
+    <span id="onboard-toast-text" data-design-text-token="body-md" class="font-body text-body-md">操作成功</span>
+  </div>
+
+  <script>
+    (function () {
+      const panels = [
+        document.getElementById('panel-step-1'),
+        document.getElementById('panel-step-2'),
+        document.getElementById('panel-step-3')
+      ];
+      const tabs = document.querySelectorAll('.step-tab');
+      const toast = document.getElementById('onboard-toast');
+      const toastText = document.getElementById('onboard-toast-text');
+      let timer = null;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2600);
+      }
+
+      function goStep(stepNum) {
+        panels.forEach(function (p, idx) {
+          const active = idx + 1 === stepNum;
+          p.classList.toggle('hidden', !active);
+          if (active && idx > 0) p.classList.add('flex');
+        });
+        tabs.forEach(function (t, idx) {
+          const num = t.querySelector('.step-num');
+          if (idx + 1 === stepNum) {
+            t.classList.remove('border-light-outline-variant');
+            t.classList.add('border-light-primary', 'shadow-sm');
+            num.classList.remove('bg-light-surface-container', 'text-light-on-surface-variant');
+            num.classList.add('bg-light-primary', 'text-light-on-primary');
+          } else {
+            t.classList.remove('border-light-primary', 'shadow-sm');
+            t.classList.add('border-light-outline-variant');
+            num.classList.remove('bg-light-primary', 'text-light-on-primary');
+            num.classList.add('bg-light-surface-container', 'text-light-on-surface-variant');
+          }
+        });
+      }
+
+      let channels = 16;
+      let unitPrice = 89;
+      let planName = '连锁专业版 (15天云存)';
+
+      function updatePricing() {
+        document.getElementById('ch-count').textContent = channels + ' 路';
+        const total = unitPrice === 0 ? 0 : channels * unitPrice;
+        const formatted = '¥' + total.toLocaleString('en-US');
+        document.getElementById('step2-total').textContent = formatted + ' / 月';
+        document.getElementById('summary-org').textContent = document.getElementById('org-name').value || '青柠鲜茶连锁集团';
+        document.getElementById('summary-plan').textContent = planName + ' × ' + (unitPrice === 0 ? 8 : channels) + ' 路';
+        document.getElementById('summary-amount').textContent = formatted + '.00';
+      }
+
+      document.getElementById('ch-minus').addEventListener('click', function () {
+        if (channels > 4) { channels -= 4; updatePricing(); }
+      });
+      document.getElementById('ch-plus').addEventListener('click', function () {
+        channels += 4; updatePricing();
+      });
+
+      document.querySelectorAll('.plan-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          document.querySelectorAll('.plan-card').forEach(function (c) {
+            c.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-variant/40');
+            c.classList.add('border', 'border-light-outline-variant');
+          });
+          card.classList.remove('border', 'border-light-outline-variant');
+          card.classList.add('border-2', 'border-light-primary', 'bg-light-surface-variant/40');
+          unitPrice = parseInt(card.getAttribute('data-price'), 10);
+          planName = card.getAttribute('data-plan');
+          updatePricing();
+        });
+      });
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          updatePricing();
+          goStep(parseInt(t.getAttribute('data-step'), 10));
+        });
+      });
+
+      document.getElementById('to-step-2-btn').addEventListener('click', function () { updatePricing(); goStep(2); });
+      document.getElementById('back-step-1-btn').addEventListener('click', function () { goStep(1); });
+      document.getElementById('to-step-3-btn').addEventListener('click', function () { updatePricing(); goStep(3); });
+      document.getElementById('back-step-2-btn').addEventListener('click', function () { goStep(2); });
+
+      document.getElementById('send-sms-btn').addEventListener('click', function () {
+        showToast('验证码已发送至 ' + document.getElementById('admin-phone').value);
+      });
+      document.getElementById('finish-onboard-btn').addEventListener('click', function () {
+        showToast('工作区 TEN-2048 已开通，正在跳转设备总览...');
+      });
+    })();
+  </script>
+
+
+</body></html>

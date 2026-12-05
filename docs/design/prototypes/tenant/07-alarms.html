@@ -1,0 +1,519 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>异常告警中心 — vSaaS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1E7E34',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F5E8',
+        'on-success-container': '#0F5123',
+        'warning': '#9F4800',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0E0',
+        'on-warning-container': '#662E00',
+        'light-primary': '#005EC4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0071E3',
+        'light-on-primary-container': '#F7FBFF',
+        'light-secondary': '#005EC4',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5F1FF',
+        'light-on-secondary-container': '#003B7D',
+        'light-tertiary': '#5E5CE6',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECEBFF',
+        'light-on-tertiary-container': '#2C2A8A',
+        'light-error': '#C41222',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFE5E7',
+        'light-on-error-container': '#8B000E',
+        'light-background': '#F5F5F7',
+        'light-on-background': '#1D1D1F',
+        'light-surface': '#F5F5F7',
+        'light-surface-dim': '#E5E5EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F2F7',
+        'light-surface-container': '#E5E5EA',
+        'light-surface-container-high': '#D1D1D6',
+        'light-surface-container-highest': '#C7C7CC',
+        'light-on-surface': '#1D1D1F',
+        'light-surface-variant': '#E5F1FF',
+        'light-on-surface-variant': '#515154',
+        'light-outline': '#6E6E73',
+        'light-outline-variant': '#D2D2D7',
+        'light-inverse-surface': '#1D1D1F',
+        'light-inverse-on-surface': '#F5F5F7',
+        'light-inverse-primary': '#66A9FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#66A9FF',
+        'dark-on-primary': '#002B5C',
+        'dark-primary-container': '#0A84FF',
+        'dark-on-primary-container': '#1F1F1F',
+        'dark-secondary': '#66A9FF',
+        'dark-on-secondary': '#002B5C',
+        'dark-secondary-container': '#0A84FF',
+        'dark-on-secondary-container': '#1F1F1F',
+        'dark-tertiary': '#9D9BFF',
+        'dark-on-tertiary': '#1E1C66',
+        'dark-tertiary-container': '#5E5CE6',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FF6961',
+        'dark-on-error': '#5C0009',
+        'dark-error-container': '#8B000E',
+        'dark-on-error-container': '#FFE5E7',
+        'dark-background': '#1C1C1E',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#1C1C1E',
+        'dark-surface-dim': '#141416',
+        'dark-surface-bright': '#2C2C2E',
+        'dark-surface-container-lowest': '#141416',
+        'dark-surface-container-low': '#2C2C2E',
+        'dark-surface-container': '#3A3A3C',
+        'dark-surface-container-high': '#48484A',
+        'dark-surface-container-highest': '#636366',
+        'dark-on-surface': '#F5F5F7',
+        'dark-surface-variant': '#2C2C2E',
+        'dark-on-surface-variant': '#AEAEB2',
+        'dark-outline': '#8E8E93',
+        'dark-outline-variant': '#3A3A3C',
+        'dark-inverse-surface': '#F5F5F7',
+        'dark-inverse-on-surface': '#1D1D1F',
+        'dark-inverse-primary': '#005EC4',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navigation Rail (Identical Shell) -->
+    <aside class="w-full lg:w-56 shrink-0 lg:min-h-[1024px] bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between p-gutter-lg gap-gutter-xl" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">nest_cam_wired_stand</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-none">vSaaS</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">连锁门店视频云</span>
+          </div>
+        </div>
+
+        <nav aria-label="主导航" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto lg:overflow-visible">
+          <a href="#overview" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">设备与监控</span>
+          </a>
+
+          <a href="#playback" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">录像回放</span>
+          </a>
+
+          <a href="#alerts" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-variant text-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">notifications_active</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">异常告警</span>
+            </span>
+            <span id="sidebar-alarm-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+            </span>
+          </a>
+
+          <a href="#storage" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_done</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">云存与配额</span>
+          </a>
+
+          <a href="#stores" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">门店管理</span>
+          </a>
+
+          <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">系统设置</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-gutter-sm pt-gutter-lg border-t border-light-outline-variant px-gutter-xs">
+        <div class="w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">李</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">李俊杰</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">华东连锁区 · 店主</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-lg">
+
+      <header class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">异常告警中心</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">WebSocket 实时通道已连接 · 点击左侧任意告警可实时联动右侧证据</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-64 bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden focus-within:ring-2 focus-within:ring-light-secondary" onsubmit="event.preventDefault();">
+            <input type="search" aria-label="搜索告警设备或类型" placeholder="搜索设备编号、门店或事件..." class="w-full bg-transparent border-0 py-2 pl-3 pr-9 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="执行搜索" class="absolute right-2 inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+            </button>
+          </form>
+
+          <button id="mark-all-read-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">全部标记已读</span>
+          </button>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">配置告警规则</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI Summary Row -->
+      <section aria-label="告警处理概览" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">待处理告警</h2>
+            <span class="material-symbols-outlined text-title-lg text-light-error" aria-hidden="true">error</span>
+          </header>
+          <div class="flex items-baseline justify-between gap-2">
+            <p id="kpi-pending-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-error tabular-nums shrink-0">2 条</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">含 1 条严重离线</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">今日 AI 识别事件</h2>
+            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">smart_toy</span>
+          </header>
+          <div class="flex items-baseline justify-between gap-2">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums shrink-0">11 条</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">区域入侵 / 离岗</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">平均响应耗时</h2>
+            <span class="material-symbols-outlined text-title-lg text-success" aria-hidden="true">timer</span>
+          </header>
+          <div class="flex items-baseline justify-between gap-2">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums shrink-0">3.4 分钟</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">达标率 98%</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">已开启通知渠道</h2>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">mark_chat_read</span>
+          </header>
+          <div class="flex items-baseline justify-between gap-2">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums shrink-0">3 路</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">App / 企微 / 短信</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Split Inspector: Alarm List + Snapshot Evidence -->
+      <section aria-label="告警列表与证据详情" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Alarm Table / List (7 cols) -->
+        <div class="xl:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm">
+          <header class="px-4 py-3 border-b border-light-outline-variant flex items-center justify-between gap-2 bg-light-surface-container-low">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">实时告警事件流</h2>
+            <div class="flex items-center gap-gutter-xs" role="tablist" aria-label="按处理状态筛选">
+              <button type="button" role="tab" aria-selected="true" data-alarm-filter="all" class="alarm-filter-btn px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">全部 (4)</button>
+              <button type="button" role="tab" aria-selected="false" data-alarm-filter="pending" class="alarm-filter-btn px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">未处理 (2)</button>
+            </div>
+          </header>
+
+          <div class="divide-y divide-light-surface-container">
+            <!-- Row 1: Critical Offline -->
+            <div class="alarm-row p-4 bg-light-surface-variant/45 flex items-start justify-between gap-4 cursor-pointer transition-colors" data-state="pending" data-event="EVT-20261204-090" data-store="钱江新城店" data-channel="CAM-HZ03-05" data-img="../../images/cam_stockroom.jpg" data-slice="离线前 30s 缓存" data-notify="已推送至店长微信与短信">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="alarm-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">严重 · 设备离线</span>
+                  </span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">16:42:18</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">钱江新城店 · 仓库后门（CAM-HZ03-05）</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">GB28181 心跳连续 3 次超时，NVR 网关连接中断</p>
+              </div>
+              <button type="button" class="resolve-btn shrink-0 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+                <span data-design-text-token="label-lg">立即处理</span>
+              </button>
+            </div>
+
+            <!-- Row 2: Warning High Latency -->
+            <div class="alarm-row p-4 flex items-start justify-between gap-4 hover:bg-light-surface-container-low cursor-pointer transition-colors" data-state="pending" data-event="EVT-20261204-089" data-store="滨江天街店" data-channel="CAM-HZ02-04" data-img="../../images/cam_stockroom.jpg" data-slice="MinIO · 30s 切片" data-notify="已推送至店长微信">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="alarm-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">警告 · 码流异常</span>
+                  </span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">16:58:05</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">滨江天街店 · 仓储通道（CAM-HZ02-04）</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">推流延迟升至 182ms，上行丢包率 1.2%</p>
+              </div>
+              <button type="button" class="resolve-btn shrink-0 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">
+                <span data-design-text-token="label-lg">确认知悉</span>
+              </button>
+            </div>
+
+            <!-- Row 3: Resolved AI Intrusion -->
+            <div class="alarm-row p-4 flex items-start justify-between gap-4 hover:bg-light-surface-container-low cursor-pointer transition-colors" data-state="resolved" data-event="EVT-20261204-076" data-store="西湖旗舰店" data-channel="CAM-HZ01-01" data-img="../../images/cam_checkout_counter.jpg" data-slice="MinIO · 60s 切片" data-notify="店长陈思远已核实">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="alarm-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">已处理 · 收银离岗</span>
+                  </span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">14:20:11</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">西湖旗舰店 · 收银台 01（CAM-HZ01-01）</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">检测到收银区无人值守超过 5 分钟 · 店长已核实为交接班</p>
+              </div>
+              <button type="button" class="shrink-0 font-label text-label-lg text-light-secondary hover:underline">
+                <span data-design-text-token="label-lg">回放片段</span>
+              </button>
+            </div>
+
+            <!-- Row 4: Resolved -->
+            <div class="alarm-row p-4 flex items-start justify-between gap-4 hover:bg-light-surface-container-low cursor-pointer transition-colors" data-state="resolved" data-event="EVT-20261204-061" data-store="钱江新城店" data-channel="CAM-HZ03-02" data-img="../../images/cam_cafe_bar.jpg" data-slice="MinIO · 45s 切片" data-notify="已增派吧台人手">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="alarm-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">已处理 · 客流聚集</span>
+                  </span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">12:15:44</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">钱江新城店 · 茶饮吧台（CAM-HZ03-02）</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">午高峰排队人数超过阈值（12 人）· 已增派人手</p>
+              </div>
+              <button type="button" class="shrink-0 font-label text-label-lg text-light-secondary hover:underline">
+                <span data-design-text-token="label-lg">回放片段</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Evidence & Quick Triage Panel (5 cols) -->
+        <aside aria-label="告警证据与处置面板" class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
+          <header class="px-4 py-3 border-b border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">告警抓拍与联动录像</h2>
+            <span id="evidence-event-id" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">EVT-20261204-090</span>
+          </header>
+
+          <div class="p-4 flex flex-col gap-gutter-md">
+            <div class="rounded overflow-hidden bg-light-surface-container aspect-video">
+              <img id="evidence-img" src="https://lh3.googleusercontent.com/aida/ALJJyrD1ORrsBYgKzdPqZJALyvc2oUyfY2AtjU-weKfR-C65HjxDVzNzENgNZ0bWMP_9tUYZYzRnDp0RaeMNIt9YGMLi64cT-L5m13H3l3Y0_0hB5pnbHpsONmPs-sJMOxBNdoxmBoCKNInCvH_wiasNFdSRFJN1GAXG-eF0a5VmwOUToVpfMilZbt4UzMxxrvbBdRbCU6TXFpAlwsYVby48wabyFy35GWabmECL19cn3f4iIbOXth3PkYI" alt="告警抓拍画面" class="w-full h-full object-cover">
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm bg-light-surface-container-low p-3 rounded">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">所属门店</span>
+                <span id="evidence-store" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">钱江新城店</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">触发通道</span>
+                <span id="evidence-channel" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">CAM-HZ03-05</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">录像关联</span>
+                <span id="evidence-slice" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">离线前 30s 缓存</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">通知状态</span>
+                <span id="evidence-notify" data-design-text-token="body-md" class="font-body text-body-md text-success">已推送至店长微信与短信</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm pt-2">
+              <button type="button" class="flex-1 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+                <span data-design-text-token="label-lg">播放前后 30 秒录像</span>
+              </button>
+              <button id="dispatch-btn" type="button" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">
+                <span data-design-text-token="label-lg">派单检修</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Floating Feedback Toast -->
+  <div id="alarm-toast" role="status" aria-live="polite" class="hidden fixed top-5 right-5 z-50 px-4 py-2.5 rounded-md bg-light-inverse-surface text-light-inverse-on-surface shadow-lg font-label text-label-lg">
+    操作已同步
+  </div>
+
+  <script>
+    (function () {
+      var rows = document.querySelectorAll('.alarm-row');
+      var filterBtns = document.querySelectorAll('.alarm-filter-btn');
+      var badgeEl = document.getElementById('sidebar-alarm-badge');
+      var kpiEl = document.getElementById('kpi-pending-count');
+      var toastEl = document.getElementById('alarm-toast');
+      var toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.add('hidden');
+        }, 2400);
+      }
+
+      function updatePendingCount() {
+        var pending = document.querySelectorAll('.alarm-row[data-state="pending"]').length;
+        if (badgeEl) {
+          var span = badgeEl.querySelector('span');
+          if (span) span.textContent = String(pending);
+          if (pending === 0) badgeEl.classList.add('hidden');
+        }
+        if (kpiEl) kpiEl.textContent = pending + ' 条';
+        var pendingTab = document.querySelector('[data-alarm-filter="pending"]');
+        if (pendingTab) pendingTab.textContent = '未处理 (' + pending + ')';
+      }
+
+      rows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          rows.forEach(function (r) { r.classList.remove('bg-light-surface-variant/45'); });
+          row.classList.add('bg-light-surface-variant/45');
+          document.getElementById('evidence-event-id').textContent = row.getAttribute('data-event');
+          document.getElementById('evidence-store').textContent = row.getAttribute('data-store');
+          document.getElementById('evidence-channel').textContent = row.getAttribute('data-channel');
+          document.getElementById('evidence-slice').textContent = row.getAttribute('data-slice');
+          document.getElementById('evidence-notify').textContent = row.getAttribute('data-notify');
+          document.getElementById('evidence-img').src = row.getAttribute('data-img');
+        });
+
+        var resolveBtn = row.querySelector('.resolve-btn');
+        if (resolveBtn) {
+          resolveBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            row.setAttribute('data-state', 'resolved');
+            var badge = row.querySelector('.alarm-badge');
+            if (badge) {
+              badge.className = 'alarm-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container';
+              badge.querySelector('span').textContent = '已处理 · 已确认';
+            }
+            resolveBtn.outerHTML = '<button type="button" class="shrink-0 font-label text-label-lg text-light-secondary hover:underline"><span data-design-text-token="label-lg">回放片段</span></button>';
+            updatePendingCount();
+            showToast('已确认告警 ' + row.getAttribute('data-event'));
+          });
+        }
+      });
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-alarm-filter');
+          filterBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.className = active
+              ? 'alarm-filter-btn px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'alarm-filter-btn px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm';
+          });
+          rows.forEach(function (r) {
+            r.style.display = (mode === 'all' || r.getAttribute('data-state') === 'pending') ? '' : 'none';
+          });
+        });
+      });
+
+      var dispatchBtn = document.getElementById('dispatch-btn');
+      if (dispatchBtn) {
+        dispatchBtn.addEventListener('click', function () {
+          showToast('已生成运维检修工单并通知门店负责人');
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

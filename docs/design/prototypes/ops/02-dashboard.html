@@ -1,0 +1,611 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>平台总览与集群监控 — vSaaS Ops</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1E7E34',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F5E8',
+        'on-success-container': '#0F5123',
+        'warning': '#9F4800',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0E0',
+        'on-warning-container': '#662E00',
+        'light-primary': '#005EC4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0071E3',
+        'light-on-primary-container': '#F7FBFF',
+        'light-secondary': '#005EC4',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5F1FF',
+        'light-on-secondary-container': '#003B7D',
+        'light-tertiary': '#5E5CE6',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECEBFF',
+        'light-on-tertiary-container': '#2C2A8A',
+        'light-error': '#C41222',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFE5E7',
+        'light-on-error-container': '#8B000E',
+        'light-background': '#F5F5F7',
+        'light-on-background': '#1D1D1F',
+        'light-surface': '#F5F5F7',
+        'light-surface-dim': '#E5E5EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F2F7',
+        'light-surface-container': '#E5E5EA',
+        'light-surface-container-high': '#D1D1D6',
+        'light-surface-container-highest': '#C7C7CC',
+        'light-on-surface': '#1D1D1F',
+        'light-surface-variant': '#E5F1FF',
+        'light-on-surface-variant': '#515154',
+        'light-outline': '#6E6E73',
+        'light-outline-variant': '#D2D2D7',
+        'light-inverse-surface': '#1D1D1F',
+        'light-inverse-on-surface': '#F5F5F7',
+        'light-inverse-primary': '#66A9FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#66A9FF',
+        'dark-on-primary': '#002B5C',
+        'dark-primary-container': '#0A84FF',
+        'dark-on-primary-container': '#1F1F1F',
+        'dark-secondary': '#66A9FF',
+        'dark-on-secondary': '#002B5C',
+        'dark-secondary-container': '#0A84FF',
+        'dark-on-secondary-container': '#1F1F1F',
+        'dark-tertiary': '#9D9BFF',
+        'dark-on-tertiary': '#1E1C66',
+        'dark-tertiary-container': '#5E5CE6',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FF6961',
+        'dark-on-error': '#5C0009',
+        'dark-error-container': '#8B000E',
+        'dark-on-error-container': '#FFE5E7',
+        'dark-background': '#1C1C1E',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#1C1C1E',
+        'dark-surface-dim': '#141416',
+        'dark-surface-bright': '#2C2C2E',
+        'dark-surface-container-lowest': '#141416',
+        'dark-surface-container-low': '#2C2C2E',
+        'dark-surface-container': '#3A3A3C',
+        'dark-surface-container-high': '#48484A',
+        'dark-surface-container-highest': '#636366',
+        'dark-on-surface': '#F5F5F7',
+        'dark-surface-variant': '#2C2C2E',
+        'dark-on-surface-variant': '#AEAEB2',
+        'dark-outline': '#8E8E93',
+        'dark-outline-variant': '#3A3A3C',
+        'dark-inverse-surface': '#F5F5F7',
+        'dark-inverse-on-surface': '#1D1D1F',
+        'dark-inverse-primary': '#005EC4',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Ops Left Navigation Rail -->
+    <aside class="w-full lg:w-56 shrink-0 lg:min-h-[1024px] bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between p-gutter-lg gap-gutter-xl" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-none">vSaaS</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-1.5 py-0.5 rounded bg-light-surface-variant text-light-primary leading-none">OPS</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">平台运维控制台</span>
+          </div>
+        </div>
+
+        <!-- Primary Ops Navigation -->
+        <nav aria-label="平台运维主导航" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto lg:overflow-visible">
+          <a href="#cluster" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-variant text-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">hub</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">平台总览与集群</span>
+          </a>
+
+          <a href="#tenants" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">domain</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">租户与配额管理</span>
+          </a>
+
+          <a href="#audit" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">policy</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">安全审计日志</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">3</span>
+            </span>
+          </a>
+
+          <a href="#plans" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">套餐与计费策略</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Platform Admin Identity -->
+      <div class="hidden lg:flex items-center gap-gutter-sm pt-gutter-lg border-t border-light-outline-variant px-gutter-xs">
+        <div class="w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">陈</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">陈志远</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">平台系统管理员 · SRE</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <header class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">平台总览与集群监控</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">全网 4 个边缘媒体区 · APISIX 网关及 8 个核心微服务运行状态，同步于 17:32:18</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button id="refresh-cluster-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">刷新集群遥测</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="drain-check-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">speed</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">执行全网巡检</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Global Platform KPIs -->
+      <section aria-label="平台核心指标" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">活跃企业租户</h2>
+            <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">domain</span>
+          </header>
+          <div class="flex items-baseline justify-between gap-2">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums shrink-0">128 家</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums shrink-0">本月 +12</span>
+          </div>
+        </article>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">全网在线通道</h2>
+            <span class="material-symbols-outlined text-title-lg text-success shrink-0" aria-hidden="true">videocam</span>
+          </header>
+          <div class="flex items-baseline justify-between gap-2">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums shrink-0">3,842</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums shrink-0">在线率 98.3%</span>
+          </div>
+        </article>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">SRS 集群出口带宽</h2>
+            <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">hub</span>
+          </header>
+          <div class="flex items-baseline justify-between gap-2">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums shrink-0">4.62 Gbps</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">均值 38ms</span>
+          </div>
+        </article>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">MinIO 对象存储池</h2>
+            <span class="material-symbols-outlined text-title-lg text-warning shrink-0" aria-hidden="true">storage</span>
+          </header>
+          <div class="flex items-baseline justify-between gap-2">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums shrink-0">142.8 TB</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning tabular-nums shrink-0">池上限 200 TB</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Main Split: SRS Media Nodes + MinIO Pool -->
+      <section aria-label="SRS 流媒体与存储节点" class="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg items-start">
+
+        <!-- SRS Media Server Nodes (2 cols) -->
+        <div class="xl:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">SRS 流媒体边缘节点集群</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">GB28181 信令接入 · WebRTC / HTTP-FLV / HLS 分发</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs" role="group" aria-label="节点区域筛选">
+              <button type="button" data-region="all" class="region-pill px-3 py-1 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">全部 (4)</span>
+              </button>
+              <button type="button" data-region="warn" class="region-pill px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">高负载 (1)</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <!-- Node 1 -->
+            <article data-node-status="ok" class="srs-node-card border border-light-outline-variant rounded p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">srs-hz-edge-01</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">华东一区 · 杭州可用区 A</span>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">健康</span>
+                </span>
+              </header>
+              <div class="grid grid-cols-3 gap-2 pt-1 border-t border-light-surface-container">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">推流路数</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">1,240</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">CPU 负载</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">46%</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">出口带宽</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">1.48 Gbps</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Node 2 -->
+            <article data-node-status="ok" class="srs-node-card border border-light-outline-variant rounded p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">srs-sh-edge-02</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">华东二区 · 上海张江</span>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">健康</span>
+                </span>
+              </header>
+              <div class="grid grid-cols-3 gap-2 pt-1 border-t border-light-surface-container">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">推流路数</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">980</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">CPU 负载</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">38%</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">出口带宽</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">1.12 Gbps</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Node 3 (Warning high load) -->
+            <article data-node-status="warn" class="srs-node-card border border-light-outline-variant rounded p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">srs-sz-edge-03</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">华南一区 · 深圳前海</span>
+                </div>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">高负载</span>
+                </span>
+              </header>
+              <div class="grid grid-cols-3 gap-2 pt-1 border-t border-light-surface-container">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">推流路数</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">1,042</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">CPU 负载</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-warning tabular-nums">84%</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">出口带宽</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">1.36 Gbps</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Node 4 -->
+            <article data-node-status="ok" class="srs-node-card border border-light-outline-variant rounded p-gutter-md bg-light-surface-container-lowest flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">srs-bj-edge-04</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">华北一区 · 北京亦庄</span>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">健康</span>
+                </span>
+              </header>
+              <div class="grid grid-cols-3 gap-2 pt-1 border-t border-light-surface-container">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">推流路数</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">580</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">CPU 负载</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">29%</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">出口带宽</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">0.66 Gbps</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- MinIO & Infrastructure Health (1 col) -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">底层基础设施状态</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">SLA 99.98%</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">MinIO 分布式存储池</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-warning tabular-nums">71.4%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full bg-warning rounded-full w-3/4"></div>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">已用 142.8 TB / 200.0 TB · 16 节点在线</span>
+            </div>
+
+            <div class="p-gutter-md rounded border border-light-outline-variant flex items-center justify-between gap-2">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Apache APISIX 网关</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">12,480 QPS · P99 14ms</span>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-label="正常"></span>
+            </div>
+
+            <div class="p-gutter-md rounded border border-light-outline-variant flex items-center justify-between gap-2">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">PostgreSQL 主从集群</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">连接池 184/500 · 延迟 3ms</span>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-label="正常"></span>
+            </div>
+
+            <div class="p-gutter-md rounded border border-light-outline-variant flex items-center justify-between gap-2">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Redis 消息与心跳总线</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">内存 6.2 GB · 命中率 99.4%</span>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-label="正常"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Microservices Matrix (8001-8008) -->
+      <section aria-label="Spring Boot 微服务状态" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-2">
+          <div class="flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">核心业务微服务矩阵</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Java 21 + Spring Boot 3.3 · 8 个业务域服务健康检查</p>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">8 / 8 实例就绪</span>
+        </header>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">auth:8001</span>
+              <span class="w-2 h-2 rounded-full bg-success" aria-label="正常"></span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">统一认证与 JWT</span>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">device:8002</span>
+              <span class="w-2 h-2 rounded-full bg-success" aria-label="正常"></span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">GB28181 设备注册</span>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">media:8003</span>
+              <span class="w-2 h-2 rounded-full bg-success" aria-label="正常"></span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">流媒体调度引擎</span>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">tenant:8004</span>
+              <span class="w-2 h-2 rounded-full bg-success" aria-label="正常"></span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">多租户隔离服务</span>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">record:8005</span>
+              <span class="w-2 h-2 rounded-full bg-success" aria-label="正常"></span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">云端录像切片</span>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">alarm:8006</span>
+              <span class="w-2 h-2 rounded-full bg-success" aria-label="正常"></span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">WebSocket 告警中心</span>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">billing:8007</span>
+              <span class="w-2 h-2 rounded-full bg-success" aria-label="正常"></span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">套餐计量与账单</span>
+          </div>
+
+          <div class="p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">user:8008</span>
+              <span class="w-2 h-2 rounded-full bg-success" aria-label="正常"></span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">RBAC 权限中心</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="ops-toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-4 py-2.5 rounded bg-light-inverse-surface text-light-inverse-on-surface shadow-lg">
+    <span class="material-symbols-outlined text-title-lg text-light-inverse-primary" aria-hidden="true">check_circle</span>
+    <span id="ops-toast-text" data-design-text-token="body-md" class="font-body text-body-md">操作已完成</span>
+  </div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('ops-toast');
+      const toastText = document.getElementById('ops-toast-text');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2600);
+      }
+
+      document.getElementById('refresh-cluster-btn').addEventListener('click', function () {
+        showToast('已同步 4 个 SRS 边缘节点与 MinIO 存储池最新遥测');
+      });
+
+      document.getElementById('drain-check-btn').addEventListener('click', function () {
+        showToast('全网 8 个微服务及 APISIX 网关巡检通过（0 异常）');
+      });
+
+      const pills = document.querySelectorAll('.region-pill');
+      const nodes = document.querySelectorAll('.srs-node-card');
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const target = pill.getAttribute('data-region');
+          pills.forEach(function (p) {
+            p.classList.remove('bg-light-primary', 'text-light-on-primary');
+            p.classList.add('bg-light-surface-container-low', 'text-light-on-surface-variant');
+          });
+          pill.classList.remove('bg-light-surface-container-low', 'text-light-on-surface-variant');
+          pill.classList.add('bg-light-primary', 'text-light-on-primary');
+
+          nodes.forEach(function (card) {
+            if (target === 'all' || card.getAttribute('data-node-status') === target) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

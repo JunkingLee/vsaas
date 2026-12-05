@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录与工作区入口 — vSaaS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1E7E34',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F5E8',
+        'on-success-container': '#0F5123',
+        'warning': '#9F4800',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0E0',
+        'on-warning-container': '#662E00',
+        'light-primary': '#005EC4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0071E3',
+        'light-on-primary-container': '#F7FBFF',
+        'light-secondary': '#005EC4',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5F1FF',
+        'light-on-secondary-container': '#003B7D',
+        'light-tertiary': '#5E5CE6',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECEBFF',
+        'light-on-tertiary-container': '#2C2A8A',
+        'light-error': '#C41222',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFE5E7',
+        'light-on-error-container': '#8B000E',
+        'light-background': '#F5F5F7',
+        'light-on-background': '#1D1D1F',
+        'light-surface': '#F5F5F7',
+        'light-surface-dim': '#E5E5EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F2F7',
+        'light-surface-container': '#E5E5EA',
+        'light-surface-container-high': '#D1D1D6',
+        'light-surface-container-highest': '#C7C7CC',
+        'light-on-surface': '#1D1D1F',
+        'light-surface-variant': '#E5F1FF',
+        'light-on-surface-variant': '#515154',
+        'light-outline': '#6E6E73',
+        'light-outline-variant': '#D2D2D7',
+        'light-inverse-surface': '#1D1D1F',
+        'light-inverse-on-surface': '#F5F5F7',
+        'light-inverse-primary': '#66A9FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#66A9FF',
+        'dark-on-primary': '#002B5C',
+        'dark-primary-container': '#0A84FF',
+        'dark-on-primary-container': '#1F1F1F',
+        'dark-secondary': '#66A9FF',
+        'dark-on-secondary': '#002B5C',
+        'dark-secondary-container': '#0A84FF',
+        'dark-on-secondary-container': '#1F1F1F',
+        'dark-tertiary': '#9D9BFF',
+        'dark-on-tertiary': '#1E1C66',
+        'dark-tertiary-container': '#5E5CE6',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FF6961',
+        'dark-on-error': '#5C0009',
+        'dark-error-container': '#8B000E',
+        'dark-on-error-container': '#FFE5E7',
+        'dark-background': '#1C1C1E',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#1C1C1E',
+        'dark-surface-dim': '#141416',
+        'dark-surface-bright': '#2C2C2E',
+        'dark-surface-container-lowest': '#141416',
+        'dark-surface-container-low': '#2C2C2E',
+        'dark-surface-container': '#3A3A3C',
+        'dark-surface-container-high': '#48484A',
+        'dark-surface-container-highest': '#636366',
+        'dark-on-surface': '#F5F5F7',
+        'dark-surface-variant': '#2C2C2E',
+        'dark-on-surface-variant': '#AEAEB2',
+        'dark-outline': '#8E8E93',
+        'dark-outline-variant': '#3A3A3C',
+        'dark-inverse-surface': '#F5F5F7',
+        'dark-inverse-on-surface': '#1D1D1F',
+        'dark-inverse-primary': '#005EC4',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Brand & Product Value Panel -->
+    <section aria-label="平台简介" class="lg:w-5/12 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-8 lg:p-12 flex flex-col justify-between gap-8">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">nest_cam_wired_stand</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-none">vSaaS</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">连锁门店视频监控云平台</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-4 max-w-md">
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">让每一家门店的画面与告警触手可及</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+          基于 GB28181 与 SRS 低延迟流媒体架构，提供多租户设备集中管控、MinIO 云端录像回放与实时异常告警推送。
+        </p>
+
+        <div class="grid grid-cols-2 gap-3 pt-4">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 flex flex-col gap-1">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">&lt; 50 ms</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">WebRTC 实时预览延迟</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 flex flex-col gap-1">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary tabular-nums">99.95%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">云端录像切片高可用</span>
+          </div>
+        </div>
+      </div>
+
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">vSaaS Commercial Edition · 支持国标 GB28181 / ONVIF / RTSP</p>
+    </section>
+
+    <!-- Right Auth Card -->
+    <main class="flex-1 flex items-center justify-center p-6 lg:p-12">
+      <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-8 shadow-sm flex flex-col gap-6">
+        <header class="flex flex-col gap-1">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">登录工作台</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">输入租户账号与密码以进入视频监控管理后台</p>
+        </header>
+
+        <form class="flex flex-col gap-4" onsubmit="event.preventDefault();">
+          <div class="flex flex-col gap-1.5">
+            <label for="tenant-code" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">租户企业编码（可选）</label>
+            <input id="tenant-code" type="text" value="TENANT-1042" placeholder="例如 TENANT-1042" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-md text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="username" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">账号或手机号</label>
+            <input id="username" type="text" value="admin" placeholder="请输入管理员账号" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <label for="password" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">登录密码</label>
+              <a href="#forgot" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary hover:underline">忘记密码？</a>
+            </div>
+            <div class="relative flex items-center">
+              <input id="password" type="password" value="••••••••" placeholder="请输入密码" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 pr-10 font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+              <button type="button" aria-label="显示或隐藏密码" class="absolute right-2.5 text-light-on-surface-variant hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-secondary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">7 天内保持登录</span>
+            </label>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 px-4 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">登录管理控制台</span>
+          </button>
+        </form>
+
+        <div class="relative flex items-center justify-center">
+          <div class="border-t border-light-outline-variant w-full"></div>
+          <span data-design-text-token="label-sm" class="px-3 bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface-variant shrink-0">其他登录方式</span>
+          <div class="border-t border-light-outline-variant w-full"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" class="flex items-center justify-center gap-2 py-2 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg text-success" aria-hidden="true">qr_code_2</span>
+            <span data-design-text-token="label-lg">微信扫码</span>
+          </button>
+          <button type="button" class="flex items-center justify-center gap-2 py-2 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">corporate_fare</span>
+            <span data-design-text-token="label-lg">企业 SSO</span>
+          </button>
+        </div>
+
+        <p class="text-center pt-1 font-body text-body-md text-light-on-surface-variant">
+          还没有企业工作区？
+          <a href="#register" class="font-label text-label-lg text-light-secondary hover:underline">免费注册并订阅开通</a>
+        </p>
+      </div>
+    </main>
+
+  </div>
+
+
+
+</body></html>

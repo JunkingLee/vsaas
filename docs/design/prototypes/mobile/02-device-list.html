@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>移动端 · 设备列表 — vSaaS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1E7E34',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F5E8',
+        'on-success-container': '#0F5123',
+        'warning': '#9F4800',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0E0',
+        'on-warning-container': '#662E00',
+        'light-primary': '#005EC4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0071E3',
+        'light-on-primary-container': '#F7FBFF',
+        'light-secondary': '#005EC4',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5F1FF',
+        'light-on-secondary-container': '#003B7D',
+        'light-tertiary': '#5E5CE6',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECEBFF',
+        'light-on-tertiary-container': '#2C2A8A',
+        'light-error': '#C41222',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFE5E7',
+        'light-on-error-container': '#8B000E',
+        'light-background': '#F5F5F7',
+        'light-on-background': '#1D1D1F',
+        'light-surface': '#F5F5F7',
+        'light-surface-dim': '#E5E5EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F2F7',
+        'light-surface-container': '#E5E5EA',
+        'light-surface-container-high': '#D1D1D6',
+        'light-surface-container-highest': '#C7C7CC',
+        'light-on-surface': '#1D1D1F',
+        'light-surface-variant': '#E5F1FF',
+        'light-on-surface-variant': '#515154',
+        'light-outline': '#6E6E73',
+        'light-outline-variant': '#D2D2D7',
+        'light-inverse-surface': '#1D1D1F',
+        'light-inverse-on-surface': '#F5F5F7',
+        'light-inverse-primary': '#66A9FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#66A9FF',
+        'dark-on-primary': '#002B5C',
+        'dark-primary-container': '#0A84FF',
+        'dark-on-primary-container': '#1F1F1F',
+        'dark-secondary': '#66A9FF',
+        'dark-on-secondary': '#002B5C',
+        'dark-secondary-container': '#0A84FF',
+        'dark-on-secondary-container': '#1F1F1F',
+        'dark-tertiary': '#9D9BFF',
+        'dark-on-tertiary': '#1E1C66',
+        'dark-tertiary-container': '#5E5CE6',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FF6961',
+        'dark-on-error': '#5C0009',
+        'dark-error-container': '#8B000E',
+        'dark-on-error-container': '#FFE5E7',
+        'dark-background': '#1C1C1E',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#1C1C1E',
+        'dark-surface-dim': '#141416',
+        'dark-surface-bright': '#2C2C2E',
+        'dark-surface-container-lowest': '#141416',
+        'dark-surface-container-low': '#2C2C2E',
+        'dark-surface-container': '#3A3A3C',
+        'dark-surface-container-high': '#48484A',
+        'dark-surface-container-highest': '#636366',
+        'dark-on-surface': '#F5F5F7',
+        'dark-surface-variant': '#2C2C2E',
+        'dark-on-surface-variant': '#AEAEB2',
+        'dark-outline': '#8E8E93',
+        'dark-outline-variant': '#3A3A3C',
+        'dark-inverse-surface': '#F5F5F7',
+        'dark-inverse-on-surface': '#1D1D1F',
+        'dark-inverse-primary': '#005EC4',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Header + Search -->
+    <header class="sticky top-0 z-10 bg-light-surface-container-lowest border-b border-light-outline-variant p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">门店设备 (48)</h1>
+        <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span>接入</span>
+        </button>
+      </div>
+
+      <form role="search" class="relative flex items-center bg-light-surface-container-low border border-light-outline-variant rounded overflow-hidden" onsubmit="event.preventDefault();">
+        <input type="search" aria-label="搜索门店或设备" placeholder="搜索门店、设备名称或编号..." class="w-full bg-transparent border-0 py-2 pl-3 pr-9 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+        <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute right-2.5" aria-hidden="true">search</span>
+      </form>
+
+      <div class="flex items-center gap-2 overflow-x-auto">
+        <span class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">全部 (48)</span>
+        <span class="px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm shrink-0">在线 (46)</span>
+        <span class="px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-error font-label text-label-sm shrink-0">异常 (2)</span>
+      </div>
+    </header>
+
+    <!-- Device List -->
+    <main class="flex-1 p-4 flex flex-col gap-3">
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 flex items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAd7mvH0czy-vWX8-pMqfbSF6NgEqbxhL5TByJlPHCkmdUPEwa4i-VbSt59xZNJfsCpHh66p-AzgrdfOwInpdpYz1ExcWaoW8YryaPXqsDxCvq7-NokYL6Uww2rc9RToKsqICdlDw3NfI49mWO0r6grQbkENk_5AiNYor9iKaiGE3bHaAtV3ISJYlmWqwMTbVsPRjTNDM0GkRf7wtOTLifkhLIXdmh8ZQebP60ceoOQBzMIXHRq3xLo0xRz_gU78g" alt="西湖旗舰店收银台 01" class="w-16 h-12 rounded object-cover shrink-0">
+          <div class="flex flex-col min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">西湖旗舰店 · 收银台 01</h2>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">CAM-HZ01-01 · 36ms</span>
+          </div>
+        </div>
+        <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">在线</span>
+      </article>
+
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 flex items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO5TOmJlMtQy9V_Be564Of6D4QfdeQC5xqjm0ZV2TTvVfEYVNRJsxVbWF9Nfo_DijOSY8Y30fn-11WIvzucwVy6_URpvxGg6RqHcBZV9jwxOyMGoiv8wvM3wvjjpX2dOobeRWS620QRu2a3uBndNFOE43zvmyW41r97x8c_sIIIjCbEBval6cID2EMTjY5qW5RwxTlER4EgDUCMyfGhf3R4-F6eiS24mg-R3-GCzTySfVm_U1DuYTz_e8tZQ" alt="西湖旗舰店正门入口" class="w-16 h-12 rounded object-cover shrink-0">
+          <div class="flex flex-col min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">西湖旗舰店 · 正门入口</h2>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">CAM-HZ01-02 · 39ms</span>
+          </div>
+        </div>
+        <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">在线</span>
+      </article>
+
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 flex items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1ORrsBYgKzdPqZJALyvc2oUyfY2AtjU-weKfR-C65HjxDVzNzENgNZ0bWMP_9tUYZYzRnDp0RaeMNIt9YGMLi64cT-L5m13H3l3Y0_0hB5pnbHpsONmPs-sJMOxBNdoxmBoCKNInCvH_wiasNFdSRFJN1GAXG-eF0a5VmwOUToVpfMilZbt4UzMxxrvbBdRbCU6TXFpAlwsYVby48wabyFy35GWabmECL19cn3f4iIbOXth3PkYI" alt="滨江天街店仓储通道" class="w-16 h-12 rounded object-cover shrink-0">
+          <div class="flex flex-col min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">滨江天街店 · 仓储通道</h2>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">CAM-HZ02-04 · 182ms</span>
+          </div>
+        </div>
+        <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">高延迟</span>
+      </article>
+
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 flex items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-16 h-12 rounded bg-light-surface-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg text-light-error" aria-hidden="true">videocam_off</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">钱江新城店 · 仓库后门</h2>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-error tabular-nums">CAM-HZ03-05 · 心跳超时</span>
+          </div>
+        </div>
+        <span class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm shrink-0">离线</span>
+      </article>
+    </main>
+
+    <!-- uni-app 4-Tab Bottom Navigation -->
+    <nav aria-label="移动端底部导航" class="sticky bottom-0 z-10 bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-2 grid grid-cols-4 gap-1">
+      <a href="#index" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">工作台</span>
+      </a>
+      <a href="#device" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">videocam</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">设备</span>
+      </a>
+      <a href="#alarm" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">告警</span>
+      </a>
+      <a href="#mine" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">我的</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+
+</body></html>

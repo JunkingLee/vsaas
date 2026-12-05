@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>行业解决方案 — vSaaS 官网</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1E7E34',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F5E8',
+        'on-success-container': '#0F5123',
+        'warning': '#9F4800',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0E0',
+        'on-warning-container': '#662E00',
+        'light-primary': '#005EC4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0071E3',
+        'light-on-primary-container': '#F7FBFF',
+        'light-secondary': '#005EC4',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5F1FF',
+        'light-on-secondary-container': '#003B7D',
+        'light-tertiary': '#5E5CE6',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECEBFF',
+        'light-on-tertiary-container': '#2C2A8A',
+        'light-error': '#C41222',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFE5E7',
+        'light-on-error-container': '#8B000E',
+        'light-background': '#F5F5F7',
+        'light-on-background': '#1D1D1F',
+        'light-surface': '#F5F5F7',
+        'light-surface-dim': '#E5E5EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F2F7',
+        'light-surface-container': '#E5E5EA',
+        'light-surface-container-high': '#D1D1D6',
+        'light-surface-container-highest': '#C7C7CC',
+        'light-on-surface': '#1D1D1F',
+        'light-surface-variant': '#E5F1FF',
+        'light-on-surface-variant': '#515154',
+        'light-outline': '#6E6E73',
+        'light-outline-variant': '#D2D2D7',
+        'light-inverse-surface': '#1D1D1F',
+        'light-inverse-on-surface': '#F5F5F7',
+        'light-inverse-primary': '#66A9FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#66A9FF',
+        'dark-on-primary': '#002B5C',
+        'dark-primary-container': '#0A84FF',
+        'dark-on-primary-container': '#1F1F1F',
+        'dark-secondary': '#66A9FF',
+        'dark-on-secondary': '#002B5C',
+        'dark-secondary-container': '#0A84FF',
+        'dark-on-secondary-container': '#1F1F1F',
+        'dark-tertiary': '#9D9BFF',
+        'dark-on-tertiary': '#1E1C66',
+        'dark-tertiary-container': '#5E5CE6',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FF6961',
+        'dark-on-error': '#5C0009',
+        'dark-error-container': '#8B000E',
+        'dark-on-error-container': '#FFE5E7',
+        'dark-background': '#1C1C1E',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#1C1C1E',
+        'dark-surface-dim': '#141416',
+        'dark-surface-bright': '#2C2C2E',
+        'dark-surface-container-lowest': '#141416',
+        'dark-surface-container-low': '#2C2C2E',
+        'dark-surface-container': '#3A3A3C',
+        'dark-surface-container-high': '#48484A',
+        'dark-surface-container-highest': '#636366',
+        'dark-on-surface': '#F5F5F7',
+        'dark-surface-variant': '#2C2C2E',
+        'dark-on-surface-variant': '#AEAEB2',
+        'dark-outline': '#8E8E93',
+        'dark-outline-variant': '#3A3A3C',
+        'dark-inverse-surface': '#F5F5F7',
+        'dark-inverse-on-surface': '#1D1D1F',
+        'dark-inverse-primary': '#005EC4',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Website Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-light-inverse-surface text-light-inverse-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">nest_cam_wired_stand</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tracking-tight">vSaaS</span>
+        </div>
+
+        <nav aria-label="官网主导航" class="hidden md:flex items-center gap-8">
+          <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">首页</a>
+          <a href="#solutions" aria-current="page" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">行业方案</a>
+          <a href="#pricing" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">价格方案</a>
+          <a href="#security" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">技术与安全</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="#login" class="px-3.5 py-1.5 rounded-full text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">登录控制台</span>
+          </a>
+          <a href="#onboarding" class="px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">免费试用</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Page Hero -->
+      <section class="max-w-5xl mx-auto px-6 pt-14 pb-10 text-center flex flex-col items-center gap-4">
+        <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">行业解决方案</span>
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">
+          针对高频连锁业态，定制点位与督导方案
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+          从现制茶饮的食安规范，到精品零售的防损陈列与药房后仓的合规留痕，一套云平台覆盖全门店关键区域。
+        </p>
+
+        <!-- Interactive Industry Switcher -->
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-3" role="group" aria-label="行业方案切换">
+          <button type="button" data-scene="cafe" class="scene-tab px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">现制茶饮 / 咖啡</button>
+          <button type="button" data-scene="retail" class="scene-tab px-5 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg">精品便利零售</button>
+          <button type="button" data-scene="stock" class="scene-tab px-5 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg">连锁药房与后仓</button>
+        </div>
+      </section>
+
+      <!-- Active Industry Spotlight -->
+      <section class="max-w-6xl mx-auto px-6 pb-12">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 rounded-md overflow-hidden border border-light-outline-variant">
+            <img id="scene-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA9a8AI_-pcDvAk6vzvKdfiOSTLufZVlpzLqj0_Iw_uAMgOH8nelAGaI94XRJ20dOBmN140WH_GQgWSZoRoHZXF_3zLAP6QbQFMuLQf_Ro8uIj_D1OkXt5K17EBavv0lq_R5di0ZznP3xxX80KnaVE0zUHRjm14j7c-x5nMEg2ZyD_tX9AI4Ac39TyNq_xKhj4FBNkNw1_x69-th2PWA2HlJAMAgdnlBC_aQtT8txBLScPDpjHJrg" alt="连锁茶饮制作吧台实时巡检画面" class="w-full h-80 object-cover">
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-5">
+            <div class="flex flex-col gap-2">
+              <span id="scene-tag" data-design-text-token="label-sm" class="self-start px-3 py-1 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">食安与标准作业巡检</span>
+              <h2 id="scene-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">制作吧台与收银台透明化督导</h2>
+              <p id="scene-desc" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">
+                区域督导无需跑店，通过高清云端视频即可核查员工着装规范、饮品出品流程与收银台客诉纠纷回溯。
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-light-surface-container">
+              <div class="p-3.5 rounded bg-light-surface-container-low flex flex-col gap-0.5">
+                <span data-design-text-token="headline-md" id="scene-stat1" class="font-headline text-headline-md text-light-primary tabular-nums">-68%</span>
+                <span data-design-text-token="label-sm" id="scene-stat1-label" class="font-label text-label-sm text-light-on-surface-variant">督导跨城差旅成本</span>
+              </div>
+              <div class="p-3.5 rounded bg-light-surface-container-low flex flex-col gap-0.5">
+                <span data-design-text-token="headline-md" id="scene-stat2" class="font-headline text-headline-md text-light-on-surface tabular-nums">15 秒</span>
+                <span data-design-text-token="label-sm" id="scene-stat2-label" class="font-label text-label-sm text-light-on-surface-variant">收银纠纷定位回放</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <a href="#onboarding" class="px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+                <span data-design-text-token="label-lg">免费试用该行业方案</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recommended Camera Placement Matrix -->
+      <section class="max-w-6xl mx-auto px-6 pb-16 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">标准门店 4 大关键点位部署建议</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">单店通常仅需 4–6 路摄像机即可覆盖核心经营与安全闭环。</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAd7mvH0czy-vWX8-pMqfbSF6NgEqbxhL5TByJlPHCkmdUPEwa4i-VbSt59xZNJfsCpHh66p-AzgrdfOwInpdpYz1ExcWaoW8YryaPXqsDxCvq7-NokYL6Uww2rc9RToKsqICdlDw3NfI49mWO0r6grQbkENk_5AiNYor9iKaiGE3bHaAtV3ISJYlmWqwMTbVsPRjTNDM0GkRf7wtOTLifkhLIXdmh8ZQebP60ceoOQBzMIXHRq3xLo0xRz_gU78g" alt="收银台高清监控点位" class="w-full h-36 object-cover">
+            <div class="p-4 flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">01 · 收银结算台</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">1080P 清晰记录找零与扫码动作，支持语音对讲与快速时间轴回溯。</p>
+            </div>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO5TOmJlMtQy9V_Be564Of6D4QfdeQC5xqjm0ZV2TTvVfEYVNRJsxVbWF9Nfo_DijOSY8Y30fn-11WIvzucwVy6_URpvxGg6RqHcBZV9jwxOyMGoiv8wvM3wvjjpX2dOobeRWS620QRu2a3uBndNFOE43zvmyW41r97x8c_sIIIjCbEBval6cID2EMTjY5qW5RwxTlER4EgDUCMyfGhf3R4-F6eiS24mg-R3-GCzTySfVm_U1DuYTz_e8tZQ" alt="门店入口客流监控点位" class="w-full h-36 object-cover">
+            <div class="p-4 flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">02 · 门店主入口</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">广角覆盖门头客流与开关店时间，营业外时间人形闯入自动告警。</p>
+            </div>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7f69x2g-31Vkm_Vl7bR5qiYVDZ5auBXBGi-ANxXOm2Q-MwHEM4FYwE86pHyev34qXbdDFT8Jux2AmDSmW_hbobzKiqHC5uHAFXW-bzFuv8B74T7FaRJKiOT1GDdEiGLFnODLwrLD7Ko6Ru568chYQ8on9lXpA2L7mYmPsRV5jZrcFFygqHcm8hVfWtLjBWddhRPCxZLevq6GLSyewAyiTMptFmFGC1yEF69Ld1V1hFBbXQRzrGAOJ0Nw" alt="核心货架与陈列区监控点位" class="w-full h-36 object-cover">
+            <div class="p-4 flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">03 · 货架陈列区</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">远程检查早晚陈列合规与货架缺货情况，有效降低盲区损耗。</p>
+            </div>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1ORrsBYgKzdPqZJALyvc2oUyfY2AtjU-weKfR-C65HjxDVzNzENgNZ0bWMP_9tUYZYzRnDp0RaeMNIt9YGMLi64cT-L5m13H3l3Y0_0hB5pnbHpsONmPs-sJMOxBNdoxmBoCKNInCvH_wiasNFdSRFJN1GAXG-eF0a5VmwOUToVpfMilZbt4UzMxxrvbBdRbCU6TXFpAlwsYVby48wabyFy35GWabmECL19cn3f4iIbOXth3PkYI" alt="后仓与贵重品库监控点位" class="w-full h-36 object-cover">
+            <div class="p-4 flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">04 · 后仓与库房</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">进货盘点云端留痕 30 天，断网断电前最后一帧云端自动留存。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Website Footer -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-8 px-6">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-label text-label-sm text-light-on-surface-variant">
+        <span>© 2026 vSaaS 连锁门店视频云平台 · 99.98% 企业级 SLA 保障</span>
+        <div class="flex items-center gap-6">
+          <a href="#terms" class="hover:text-light-on-surface">服务协议</a>
+          <a href="#privacy" class="hover:text-light-on-surface">隐私保护</a>
+          <a href="#security" class="hover:text-light-on-surface">GB28181 接入指南</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="349cf42441d13a62===../../images/cam_cafe_bar.jpg|||8405a16a153c64d4===../../images/cam_retail_aisle.jpg|||31b136350db129c2===../../images/cam_stockroom.jpg">
+    (function () {
+      const scenes = {
+        cafe: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrA9a8AI_-pcDvAk6vzvKdfiOSTLufZVlpzLqj0_Iw_uAMgOH8nelAGaI94XRJ20dOBmN140WH_GQgWSZoRoHZXF_3zLAP6QbQFMuLQf_Ro8uIj_D1OkXt5K17EBavv0lq_R5di0ZznP3xxX80KnaVE0zUHRjm14j7c-x5nMEg2ZyD_tX9AI4Ac39TyNq_xKhj4FBNkNw1_x69-th2PWA2HlJAMAgdnlBC_aQtT8txBLScPDpjHJrg',
+          tag: '食安与标准作业巡检',
+          title: '制作吧台与收银台透明化督导',
+          desc: '区域督导无需跑店，通过高清云端视频即可核查员工着装规范、饮品出品流程与收银台客诉纠纷回溯。',
+          s1: '-68%', s1l: '督导跨城差旅成本',
+          s2: '15 秒', s2l: '收银纠纷定位回放'
+        },
+        retail: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrC7f69x2g-31Vkm_Vl7bR5qiYVDZ5auBXBGi-ANxXOm2Q-MwHEM4FYwE86pHyev34qXbdDFT8Jux2AmDSmW_hbobzKiqHC5uHAFXW-bzFuv8B74T7FaRJKiOT1GDdEiGLFnODLwrLD7Ko6Ru568chYQ8on9lXpA2L7mYmPsRV5jZrcFFygqHcm8hVfWtLjBWddhRPCxZLevq6GLSyewAyiTMptFmFGC1yEF69Ld1V1hFBbXQRzrGAOJ0Nw',
+          tag: '防损与陈列巡检',
+          title: '货架陈列与客流高峰实时洞察',
+          desc: '随时查看门店主通道客流热区与货架补货状态，收银异常或夜间闭店闯入立即推送告警至店长微信。',
+          s1: '-42%', s1l: '夜间异常损耗率',
+          s2: '100%', s2l: '闭店巡检自动化率'
+        },
+        stock: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrD1ORrsBYgKzdPqZJALyvc2oUyfY2AtjU-weKfR-C65HjxDVzNzENgNZ0bWMP_9tUYZYzRnDp0RaeMNIt9YGMLi64cT-L5m13H3l3Y0_0hB5pnbHpsONmPs-sJMOxBNdoxmBoCKNInCvH_wiasNFdSRFJN1GAXG-eF0a5VmwOUToVpfMilZbt4UzMxxrvbBdRbCU6TXFpAlwsYVby48wabyFy35GWabmECL19cn3f4iIbOXth3PkYI',
+          tag: '仓储安全与合规留痕',
+          title: '后仓盘点与贵重品出入库云端留证',
+          desc: '30 天云端加密录像防止人为破坏本地硬盘，支持按时间轴秒级定位盘点与交接班录像片段。',
+          s1: '30 天', s1l: 'MinIO 异地冗余留存',
+          s2: '0 丢失', s2l: '断电前录像切片完整性'
+        }
+      };
+
+      document.querySelectorAll('.scene-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const data = scenes[tab.getAttribute('data-scene')];
+          document.querySelectorAll('.scene-tab').forEach(function (t) {
+            t.classList.remove('bg-light-primary', 'text-light-on-primary');
+            t.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+          });
+          tab.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+          tab.classList.add('bg-light-primary', 'text-light-on-primary');
+          document.getElementById('scene-img').src = data.img;
+          document.getElementById('scene-tag').textContent = data.tag;
+          document.getElementById('scene-title').textContent = data.title;
+          document.getElementById('scene-desc').textContent = data.desc;
+          document.getElementById('scene-stat1').textContent = data.s1;
+          document.getElementById('scene-stat1-label').textContent = data.s1l;
+          document.getElementById('scene-stat2').textContent = data.s2;
+          document.getElementById('scene-stat2-label').textContent = data.s2l;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
