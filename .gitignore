@@ -15,3 +15,7 @@ docker/prod/.env
 docker/prod/certs/
 *.pem
 frontend/dist/
+
+# 前端依赖与构建产物（各工程的 dist/）
+node_modules/
+dist/
