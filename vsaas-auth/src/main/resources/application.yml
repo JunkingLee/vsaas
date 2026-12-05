@@ -14,6 +14,13 @@ spring:
     enabled: ${SPRING_FLYWAY_ENABLED:true}
     baseline-on-migrate: true
     baseline-version: 1
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DB:0}
+      timeout: 2s
   cloud:
     nacos:
       discovery:
@@ -40,6 +47,12 @@ vsaas:
     platform-tenant-id: 1
   hook:
     secret: ${VSAAS_HOOK_SECRET:}
+  sms:
+    # log = 降级模式，验证码写服务端日志。prod profile 下该值会使启动失败（见 SmsModeGuard）。
+    mode: ${VSAAS_SMS_MODE:log}
+    ttl-seconds: 300
+    cooldown-seconds: 60
+    max-attempts: 5
   bootstrap:
     admin-username: ${VSAAS_BOOTSTRAP_ADMIN_USERNAME:admin}
     admin-password: ${VSAAS_BOOTSTRAP_ADMIN_PASSWORD:}
