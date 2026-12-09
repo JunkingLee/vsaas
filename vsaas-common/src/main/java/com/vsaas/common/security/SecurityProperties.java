@@ -18,6 +18,8 @@ public class SecurityProperties {
      */
     private List<String> publicPaths = new ArrayList<>(List.of(
             "/api/auth/login", "/api/auth/refresh",
+            // 自助注册、找回密码、验证码发送均为公开接口，各自做防刷与防枚举
+            "/api/auth/sms/send", "/api/auth/password/reset", "/api/auth/register",
             "/api/srs/**", "/ws/**",
             "/api/billing/pay/notify/**",
             "/error", "/actuator/health/**", "/actuator/health", "/actuator/info",
