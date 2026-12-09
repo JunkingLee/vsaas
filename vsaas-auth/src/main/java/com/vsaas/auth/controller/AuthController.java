@@ -2,9 +2,11 @@ package com.vsaas.auth.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.vsaas.auth.dto.ResetPasswordRequest;
 import com.vsaas.auth.entity.SysUser;
 import com.vsaas.auth.mapper.SysUserMapper;
 import com.vsaas.auth.service.LoginAttemptService;
+import com.vsaas.auth.service.SmsCodeService;
 import com.vsaas.common.core.BusinessException;
 import com.vsaas.common.core.Result;
 import com.vsaas.common.security.AuthPrincipal;
@@ -20,6 +22,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -39,6 +42,7 @@ public class AuthController {
     private final JdbcTemplate jdbc;
     private final LoginAttemptService attempts;
     private final SecurityProperties securityProps;
+    private final SmsCodeService smsCodeService;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder(10);
 
     @Value("${vsaas.security.trust-proxy:false}")
@@ -137,6 +141,44 @@ public class AuthController {
         return Result.success();
     }
 
+    /**
+     * 找回密码（公开接口）。
+     *
+     * 安全约定：
+     * - 验证码错误 / 用户不存在 / 租户编码不匹配 一律返回同一句提示，不泄露账号是否存在
+     * - 重置成功后自增 token_version 并清空 refresh_jti，使该用户全部会话立即失效
+     * - 验证码单次有效，校验成功后即被消费
+     */
+    @PostMapping("/password/reset")
+    @Transactional
+    public Result<Void> resetPassword(@RequestBody ResetPasswordRequest req) {
+        String phone = req.getPhone() == null ? "" : req.getPhone().trim();
+        if (phone.isEmpty() || req.getCode() == null || req.getCode().isBlank()) {
+            throw new BusinessException(400, "验证码错误或已过期");
+        }
+
+        boolean ok = smsCodeService.verify(phone, SmsCodeService.PURPOSE_RESET, req.getCode().trim());
+        if (!ok) {
+            throw new BusinessException(400, "验证码错误或已过期");
+        }
+
+        // 验证码通过后才查账号：此时失败原因仍需统一，避免通过「账号不存在」探测
+        SysUser user = findUserByPhone(req.getTenantCode(), phone);
+        if (user == null || !Objects.equals(user.getStatus(), 1)) {
+            throw new BusinessException(400, "验证码错误或已过期");
+        }
+
+        PasswordPolicy.check(req.getNewPassword());
+        sysUserMapper.update(null, new LambdaUpdateWrapper<SysUser>()
+                .eq(SysUser::getId, user.getId())
+                .set(SysUser::getPassword, passwordEncoder.encode(req.getNewPassword()))
+                .setSql("token_version = COALESCE(token_version,0) + 1")
+                .set(SysUser::getRefreshJti, null)
+                .set(SysUser::getUpdatedAt, LocalDateTime.now()));
+        log.info("密码已重置 userId={} tenantId={}", user.getId(), user.getTenantId());
+        return Result.success();
+    }
+
     // ---------------------------------------------------------------- helpers
 
     private SysUser findUser(String tenantCode, String username) {
@@ -152,6 +194,26 @@ public class AuthController {
                 .eq(SysUser::getUsername, username).last("LIMIT 2"));
         if (list.size() > 1) {
             throw new BusinessException(400, "存在同名账号，请填写租户编码");
+        }
+        return list.isEmpty() ? null : list.get(0);
+    }
+
+    /**
+     * 按手机号定位账号。传了租户编码则限定该租户；
+     * 未传且手机号在多个租户下重复时要求补充编码，避免重置到错误租户。
+     */
+    private SysUser findUserByPhone(String tenantCode, String phone) {
+        if (!isBlank(tenantCode)) {
+            List<Long> ids = jdbc.queryForList("SELECT id FROM sys_tenant WHERE tenant_code = ?", Long.class,
+                    tenantCode.trim());
+            if (ids.isEmpty()) return null;
+            return sysUserMapper.selectOne(new LambdaQueryWrapper<SysUser>()
+                    .eq(SysUser::getTenantId, ids.get(0)).eq(SysUser::getPhone, phone).last("LIMIT 1"));
+        }
+        List<SysUser> list = sysUserMapper.selectList(new LambdaQueryWrapper<SysUser>()
+                .eq(SysUser::getPhone, phone).last("LIMIT 2"));
+        if (list.size() > 1) {
+            throw new BusinessException(400, "该手机号绑定多个租户，请填写租户编码");
         }
         return list.isEmpty() ? null : list.get(0);
     }
