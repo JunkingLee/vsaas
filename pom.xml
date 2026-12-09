@@ -32,7 +32,7 @@
         <spring-cloud-alibaba.version>2023.0.1.2</spring-cloud-alibaba.version>
         <mybatis-plus.version>3.5.7</mybatis-plus.version>
         <jjwt.version>0.12.6</jjwt.version>
-        <hutool.version>5.8.32</hutool.version>
+        <hutool.version>5.8.48</hutool.version>
         <minio.version>8.5.12</minio.version>
         <lombok.version>1.18.34</lombok.version>
     </properties>
