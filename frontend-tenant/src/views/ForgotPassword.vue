@@ -61,8 +61,8 @@ import UiButton from '../components/ui/UiButton.vue'
 import { sendSmsCode, resetPassword } from '../api'
 
 // 找回与重置密码（原型 03）。
-// sendSmsCode / resetPassword 后端暂无接口：mock 模式可走通，
-// real 模式下会 reject 并提示「后端接口未提供」。
+// 走真实后端：POST /api/auth/sms/send（purpose=reset）与 POST /api/auth/password/reset。
+// 租户编码可选；手机号在多个租户下重复时后端会要求补填。
 
 const router = useRouter()
 const form = reactive({ tenantCode: '', phone: '', smsCode: '', newPassword: '' })
@@ -79,7 +79,7 @@ async function sendCode() {
   }
   sending.value = true
   try {
-    await sendSmsCode(form.phone)
+    await sendSmsCode({ phone: form.phone, purpose: 'reset' })
     ElMessage.success(`验证码已发送至 ${form.phone}`)
     cooldown.value = 60
     timer = setInterval(() => {
@@ -100,7 +100,12 @@ async function submit() {
   }
   submitting.value = true
   try {
-    await resetPassword({ ...form })
+    await resetPassword({
+      tenantCode: form.tenantCode,
+      phone: form.phone,
+      code: form.smsCode,
+      newPassword: form.newPassword
+    })
     done.value = true
     setTimeout(() => router.push('/login'), 1500)
   } catch (e) {

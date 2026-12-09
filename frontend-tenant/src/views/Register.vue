@@ -189,8 +189,9 @@ import { register, sendSmsCode, getRegisterPlans } from '../api'
 import { registerPreview } from '../mock/settings.js'
 
 // 企业自助注册与订阅开通（原型 02）。
-// register / sendSmsCode 后端暂无接口：mock 模式可走通，
-// real 模式下会 reject 并提示「后端接口未提供」，不会假装成功。
+// register / sendSmsCode 走真实后端（POST /api/auth/register、/api/auth/sms/send）。
+// 后端当前是「注册即开通 7 天试用」，不接支付：第 2 步选中的套餐与估价仅作展示，
+// 实际绑定的是 basic 套餐（10 路 / 100GB / 7 天）。
 
 const router = useRouter()
 const steps = ['注册企业账号', '选择订阅套餐', '支付与初始化']
@@ -227,7 +228,7 @@ async function sendCode() {
   }
   sending.value = true
   try {
-    await sendSmsCode(form.phone)
+    await sendSmsCode({ phone: form.phone, purpose: 'register' })
     ElMessage.success(`验证码已发送至 ${form.phone}`)
     cooldown.value = 60
     timer = setInterval(() => {
@@ -244,7 +245,13 @@ async function sendCode() {
 async function submit() {
   submitting.value = true
   try {
-    await register({ ...form, channels: channels.value, plan: selected.value })
+    await register({
+      tenantName: form.companyName,
+      adminPhone: form.phone,
+      code: form.smsCode,
+      adminPassword: form.password,
+      channels: channels.value
+    })
     ElMessage.success('工作区已开通，请登录')
     router.push('/login')
   } catch (e) {

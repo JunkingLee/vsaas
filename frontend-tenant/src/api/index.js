@@ -27,11 +27,14 @@ export const unavailable = (name) =>
 
 /**
  * 仅 mock 提供的能力。real 模式下替换为 unavailable()。
- * 若 real.js 后续补齐了同名函数，此处自动改用真实实现，无需改动页面。
+ * 若 real.js 后续补齐了同名函数，real 模式下自动改用真实实现，无需改动页面。
+ *
+ * mock 模式优先取 mock：real.js 里补齐同名函数不应让 mock 模式也开始请求后端
+ * （否则本地不启后端时注册/找回密码页面会直接报错）。
  */
 const mockOnly = (name) => {
-  if (real[name]) return real[name]
-  return useMock ? mock[name] : () => unavailable(name)
+  if (useMock && mock[name]) return mock[name]
+  return real[name] || (() => unavailable(name))
 }
 
 // ---- 两端共有 ----

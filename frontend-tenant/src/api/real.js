@@ -6,6 +6,9 @@ export const refreshToken = (refreshToken) => request.post('/api/auth/refresh', 
 export const logout = () => request.post('/api/auth/logout')
 export const getMe = () => request.get('/api/auth/me')
 export const changePassword = (data) => request.post('/api/auth/password', data)
+export const sendSmsCode = (data) => request.post('/api/auth/sms/send', data)
+export const resetPassword = (data) => request.post('/api/auth/password/reset', data)
+export const register = (data) => request.post('/api/auth/register', data)
 
 // ---- 设备与通道 ----
 export const getOnlineStats = () => request.get('/api/device/online-stats')
@@ -48,7 +51,6 @@ export const getRoleList = (params) => request.get('/api/role/list', { params })
 
 /*
  * 以下能力后端当前没有接口，本文件故意不提供对应函数：
- *   register / sendSmsCode / resetPassword        租户自助注册、短信验证码、找回密码
  *   ptzControl                                     云台 PTZ 控制
  *   getNvrHealth / getStorageUsage / getStreamLatency   监控指标采集
  *   getTenantSettings / updateTenantSettings / rotateGb28181Secret   系统设置
