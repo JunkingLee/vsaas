@@ -6,6 +6,6 @@ import lombok.Data;
 public class SmsSendRequest {
     /** 手机号 */
     private String phone;
-    /** 用途：register | reset */
+    /** 用途：register | reset | login */
     private String purpose;
 }
