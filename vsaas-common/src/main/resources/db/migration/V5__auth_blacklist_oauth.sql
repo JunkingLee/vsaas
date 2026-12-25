@@ -1,4 +1,4 @@
--- 鉴权补齐：黑名单 + 第三方账号绑定
+-- auth blacklist + oauth binding
 
 CREATE TABLE IF NOT EXISTS auth_blacklist (
     id              BIGSERIAL PRIMARY KEY,
