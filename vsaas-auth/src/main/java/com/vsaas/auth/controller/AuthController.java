@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.vsaas.auth.dto.ResetPasswordRequest;
 import com.vsaas.auth.entity.SysUser;
 import com.vsaas.auth.mapper.SysUserMapper;
+import com.vsaas.auth.service.BlacklistService;
 import com.vsaas.auth.service.LoginAttemptService;
 import com.vsaas.auth.service.SmsCodeService;
 import com.vsaas.common.core.BusinessException;
@@ -34,13 +35,13 @@ import java.util.*;
 @RequiredArgsConstructor
 public class AuthController {
 
-    /** 用户不存在时也做一次 BCrypt 比较，避免通过响应时间枚举用户名 */
     private static final String DUMMY_HASH = new BCryptPasswordEncoder(10).encode("dummy-password-for-timing");
 
     private final SysUserMapper sysUserMapper;
     private final JwtUtils jwtUtils;
     private final JdbcTemplate jdbc;
     private final LoginAttemptService attempts;
+    private final BlacklistService blacklist;
     private final SecurityProperties securityProps;
     private final SmsCodeService smsCodeService;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder(10);
@@ -58,6 +59,7 @@ public class AuthController {
         if (attempts.isLocked(username, ip)) {
             throw new BusinessException(429, "登录失败次数过多，请 15 分钟后再试");
         }
+        blacklist.assertNotBlocked(username, null, ip);
         SysUser user = findUser(req.getTenantCode(), username);
         boolean ok = passwordEncoder.matches(req.getPassword(), user != null ? user.getPassword() : DUMMY_HASH)
                 && user != null;
@@ -69,6 +71,34 @@ public class AuthController {
         requireActive(user);
         attempts.recordSuccess(username);
         log.info("login ok userId={} tenantId={}", user.getId(), user.getTenantId());
+        return Result.success(buildTokenData(user));
+    }
+
+    @PostMapping("/login/sms")
+    public Result<Map<String, Object>> loginBySms(@RequestBody SmsLoginRequest req, HttpServletRequest http) {
+        if (isBlank(req.getPhone()) || isBlank(req.getCode())) {
+            throw new BusinessException(400, "手机号和验证码不能为空");
+        }
+        String phone = req.getPhone().trim();
+        String ip = clientIp(http);
+        blacklist.assertNotBlocked(null, phone, ip);
+        if (attempts.isLocked("sms:" + phone, ip)) {
+            throw new BusinessException(429, "登录失败次数过多，请 15 分钟后再试");
+        }
+        boolean ok = smsCodeService.verify(phone, SmsCodeService.PURPOSE_LOGIN, req.getCode().trim());
+        if (!ok) {
+            attempts.recordFailure("sms:" + phone, ip);
+            throw new BusinessException(401, "验证码错误或已过期");
+        }
+        SysUser user = findUserByPhone(req.getTenantCode(), phone);
+        if (user == null) {
+            attempts.recordFailure("sms:" + phone, ip);
+            throw new BusinessException(401, "验证码错误或已过期");
+        }
+        blacklist.assertNotBlocked(user.getUsername(), phone, ip);
+        requireActive(user);
+        attempts.recordSuccess("sms:" + phone);
+        log.info("sms login ok userId={} tenantId={}", user.getId(), user.getTenantId());
         return Result.success(buildTokenData(user));
     }
 
@@ -92,8 +122,6 @@ public class AuthController {
                 || tv != Optional.ofNullable(user.getTokenVersion()).orElse(0)) {
             throw new BusinessException(401, "登录已失效，请重新登录");
         }
-        // refresh token 轮换：jti 必须等于库里记录的最新值。
-        // 旧令牌被再次使用说明可能已泄露，直接作废整个会话族，要求重新登录。
         if (!JwtUtils.refreshJtiMatches(c.getId(), user.getRefreshJti())) {
             log.warn("检测到 refresh token 重放，作废会话 userId={} tenantId={}", user.getId(), user.getTenantId());
             bumpTokenVersion(user.getId());
@@ -103,7 +131,6 @@ public class AuthController {
         return Result.success(buildTokenData(user));
     }
 
-    /** 登出：自增 token_version 并清空 refresh_jti，使该用户所有 refresh token 立即失效（access token 最长 30 分钟后自然过期） */
     @PostMapping("/logout")
     public Result<Void> logout() {
         bumpTokenVersion(TenantContext.getUserId());
@@ -141,14 +168,6 @@ public class AuthController {
         return Result.success();
     }
 
-    /**
-     * 找回密码（公开接口）。
-     *
-     * 安全约定：
-     * - 验证码错误 / 用户不存在 / 租户编码不匹配 一律返回同一句提示，不泄露账号是否存在
-     * - 重置成功后自增 token_version 并清空 refresh_jti，使该用户全部会话立即失效
-     * - 验证码单次有效，校验成功后即被消费
-     */
     @PostMapping("/password/reset")
     @Transactional
     public Result<Void> resetPassword(@RequestBody ResetPasswordRequest req) {
@@ -156,18 +175,14 @@ public class AuthController {
         if (phone.isEmpty() || req.getCode() == null || req.getCode().isBlank()) {
             throw new BusinessException(400, "验证码错误或已过期");
         }
-
         boolean ok = smsCodeService.verify(phone, SmsCodeService.PURPOSE_RESET, req.getCode().trim());
         if (!ok) {
             throw new BusinessException(400, "验证码错误或已过期");
         }
-
-        // 验证码通过后才查账号：此时失败原因仍需统一，避免通过「账号不存在」探测
         SysUser user = findUserByPhone(req.getTenantCode(), phone);
         if (user == null || !Objects.equals(user.getStatus(), 1)) {
             throw new BusinessException(400, "验证码错误或已过期");
         }
-
         PasswordPolicy.check(req.getNewPassword());
         sysUserMapper.update(null, new LambdaUpdateWrapper<SysUser>()
                 .eq(SysUser::getId, user.getId())
@@ -179,17 +194,13 @@ public class AuthController {
         return Result.success();
     }
 
-    // ---------------------------------------------------------------- helpers
-
     private SysUser findUser(String tenantCode, String username) {
         if (!isBlank(tenantCode)) {
-            List<Long> ids = jdbc.queryForList("SELECT id FROM sys_tenant WHERE tenant_code = ?", Long.class,
-                    tenantCode.trim());
+            List<Long> ids = jdbc.queryForList("SELECT id FROM sys_tenant WHERE tenant_code = ?", Long.class, tenantCode.trim());
             if (ids.isEmpty()) return null;
             return sysUserMapper.selectOne(new LambdaQueryWrapper<SysUser>()
                     .eq(SysUser::getTenantId, ids.get(0)).eq(SysUser::getUsername, username).last("LIMIT 1"));
         }
-        // 未填租户编码：用户名必须全局唯一，否则要求补充（避免登录到错误租户）
         List<SysUser> list = sysUserMapper.selectList(new LambdaQueryWrapper<SysUser>()
                 .eq(SysUser::getUsername, username).last("LIMIT 2"));
         if (list.size() > 1) {
@@ -198,14 +209,9 @@ public class AuthController {
         return list.isEmpty() ? null : list.get(0);
     }
 
-    /**
-     * 按手机号定位账号。传了租户编码则限定该租户；
-     * 未传且手机号在多个租户下重复时要求补充编码，避免重置到错误租户。
-     */
     private SysUser findUserByPhone(String tenantCode, String phone) {
         if (!isBlank(tenantCode)) {
-            List<Long> ids = jdbc.queryForList("SELECT id FROM sys_tenant WHERE tenant_code = ?", Long.class,
-                    tenantCode.trim());
+            List<Long> ids = jdbc.queryForList("SELECT id FROM sys_tenant WHERE tenant_code = ?", Long.class, tenantCode.trim());
             if (ids.isEmpty()) return null;
             return sysUserMapper.selectOne(new LambdaQueryWrapper<SysUser>()
                     .eq(SysUser::getTenantId, ids.get(0)).eq(SysUser::getPhone, phone).last("LIMIT 1"));
@@ -238,7 +244,6 @@ public class AuthController {
         boolean platform = roles.remove(AuthPrincipal.ROLE_PLATFORM_ADMIN)
                 && user.getTenantId() == securityProps.getPlatformTenantId();
         String access = jwtUtils.generateAccessToken(user.getId(), user.getTenantId(), user.getUsername(), roles, platform);
-        // 每次签发都轮换 refresh token 的 jti 并落库，旧令牌随即失效
         String jti = UUID.randomUUID().toString();
         String refresh = jwtUtils.generateRefreshToken(user.getId(), user.getTenantId(),
                 Optional.ofNullable(user.getTokenVersion()).orElse(0), jti);
@@ -247,7 +252,7 @@ public class AuthController {
         user.setRefreshJti(jti);
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("accessToken", access);
-        data.put("token", access); // 兼容旧客户端
+        data.put("token", access);
         data.put("refreshToken", refresh);
         data.put("expiresIn", jwtUtils.accessTtlSeconds());
         data.put("userId", user.getId());
@@ -261,14 +266,12 @@ public class AuthController {
 
     private Set<String> loadRoles(SysUser user) {
         return new HashSet<>(jdbc.queryForList(
-                "SELECT r.role_code FROM sys_user_role ur JOIN sys_role r ON r.id = ur.role_id "
-                        + "WHERE ur.user_id = ? AND r.tenant_id = ? AND r.status = 1",
+                "SELECT r.role_code FROM sys_user_role ur JOIN sys_role r ON r.id = ur.role_id WHERE ur.user_id = ? AND r.tenant_id = ? AND r.status = 1",
                 String.class, user.getId(), user.getTenantId()));
     }
 
     private void bumpTokenVersion(Long userId) {
-        jdbc.update("UPDATE sys_user SET token_version = COALESCE(token_version,0) + 1, "
-                + "refresh_jti = NULL, updated_at = ? WHERE id = ?", LocalDateTime.now(), userId);
+        jdbc.update("UPDATE sys_user SET token_version = COALESCE(token_version,0) + 1, refresh_jti = NULL, updated_at = ? WHERE id = ?", LocalDateTime.now(), userId);
     }
 
     private String clientIp(HttpServletRequest req) {
@@ -281,6 +284,13 @@ public class AuthController {
 
     private static boolean isBlank(String s) {
         return s == null || s.isBlank();
+    }
+
+    @Data
+    public static class SmsLoginRequest {
+        private String phone;
+        private String code;
+        private String tenantCode;
     }
 
     @Data
